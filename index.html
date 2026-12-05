@@ -271,9 +271,11 @@
   const SLOTS = [[-38, -32], [38, -32], [-42, 30], [42, 30]];
   function dishStyle(k, f, n) {
     const r = (k - f + n) % n;
-    if (r === 0) return { transform: "translate(-50%, -50%) scale(1)", zIndex: 3, opacity: 1 };
-    const [x, y] = SLOTS[(r - 1) % SLOTS.length];
-    return { transform: `translate(calc(-50% + ${x}%), calc(-50% + ${y}%)) scale(.36)`, zIndex: 1, opacity: .9 };
+    if (r === 0) return { transform: "translate(-50%, -50%) scale(1)", zIndex: 5, opacity: 1 };
+    // Dishes 6+ take an outer ring a little further out and further back, so nothing lands exactly on top of another.
+    const [x, y] = SLOTS[(r - 1) % SLOTS.length], ring = Math.floor((r - 1) / SLOTS.length);
+    const spread = 1 + ring * 0.28, sc = ring ? 0.3 : 0.36;
+    return { transform: `translate(calc(-50% + ${(x * spread).toFixed(1)}%), calc(-50% + ${(y * spread).toFixed(1)}%)) scale(${sc})`, zIndex: 2 - Math.min(ring, 1), opacity: 1 };
   }
   const styleStr = o => `transform:${o.transform};z-index:${o.zIndex};opacity:${o.opacity}`;
 
