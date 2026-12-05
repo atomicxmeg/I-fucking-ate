@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --cream: #f4ede0; --ink: #2b2420; --muted: #9a8f82; --line: #e2d8c7; --card: #fbf7f0; }
+  :root { --cream: #f4ede0; --ink: #2b2420; --muted: #9a8f82; --line: #e2d8c7; --card: #fbf7f0; --pin: #d6c3a0; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
@@ -35,21 +35,31 @@
   .float { animation: bob 4.5s ease-in-out infinite; }
   .float img { display: block; max-height: 48vh; max-width: min(66vw, 380px); object-fit: contain; }
   @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-16px) rotate(1.5deg); } }
+
+  /* Candy pieces */
   .art { position: relative; }
   .pc { position: absolute; transform: translate(-50%, -50%) rotate(var(--r)); }
   .pc img { display: block; width: 100%; height: auto; animation: bob 3.8s ease-in-out infinite; pointer-events: none; }
   .slide.arranging .pc { cursor: grab; touch-action: none; }
   .slide.arranging .pc img, .slide.arranging .float { animation-play-state: paused; }
   .pc.sel { outline: 1px dashed var(--muted); outline-offset: 4px; border-radius: 6px; }
-  .notes { width: 260px; max-width: 100%; text-wrap: pretty; text-align: center; font-size: 13px; line-height: 1.7; white-space: pre-line; transition: opacity .3s ease; }
-  .links { display: flex; gap: 4px; justify-content: center; transition: opacity .3s ease; }
+
+  /* Meals: one dish in front, the rest smaller behind it */
+  .meal { position: relative; width: min(66vw, 380px); height: 48vh; }
+  .dish { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; transition: transform .65s cubic-bezier(.3,.7,.2,1), opacity .65s ease; cursor: pointer; }
+  .dish.front { cursor: default; pointer-events: none; }
+  .dish img { display: block; width: 100%; height: 100%; object-fit: contain; animation: bob 4.5s ease-in-out infinite; pointer-events: none; }
+
+  .notes { width: 260px; max-width: 100%; text-wrap: pretty; text-align: center; font-size: 13px; line-height: 1.7; white-space: pre-line; transition: opacity .25s ease; }
   .place { display: inline-flex; align-items: center; gap: 4px; margin-top: -8px; font-size: 10.5px; letter-spacing: .05em; color: var(--muted); text-decoration: none; transition: opacity .3s ease; max-width: 100%; }
-  .place svg { width: 8px; height: 11px; flex: 0 0 auto; fill: #d6c3a0; }
+  .place svg { width: 8px; height: 11px; flex: 0 0 auto; fill: var(--pin); }
+  .links { display: flex; gap: 2px; justify-content: center; flex-wrap: wrap; transition: opacity .3s ease; }
   .slide:not(.active) .notes, .slide:not(.active) .links, .slide:not(.active) .place { opacity: 0; pointer-events: none; }
-  .edit { background: none; border: 0; padding: 6px 10px; font: inherit; font-size: 11px; letter-spacing: .12em; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .edit { background: none; border: 0; padding: 6px 8px; font: inherit; font-size: 11px; letter-spacing: .12em; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 760px) {
     .slide { gap: 16px; }
     .float img { max-height: 40vh; max-height: 40dvh; max-width: 56vw; }
+    .meal { width: 56vw; height: 40vh; height: 40dvh; }
   }
 
   /* Bottom controls, toast */
@@ -80,15 +90,18 @@
   .sheet.open { display: flex; }
   .panel { background: var(--card); border-radius: 18px; padding: 20px; width: 100%; max-width: 420px; max-height: 100%; overflow-y: auto; display: grid; gap: 12px; }
   .panel p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  .panel .title { color: var(--ink); font-size: 14px; font-weight: 500; }
   .panel input[type=password], .panel input[type=text] { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); color: var(--ink); width: 100%; }
   .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pick.solo { grid-template-columns: 1fr; }
   .pick label { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 92px; border: 1px dashed var(--line); border-radius: 12px; background: var(--cream); font-size: 12px; color: var(--muted); cursor: pointer; text-align: center; padding: 8px; overflow: hidden; }
+  .pick label[hidden] { display: none; }
   .pick label b { font-weight: 500; color: var(--ink); font-size: 13px; }
   .pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .pick img { max-height: 56px; max-width: 100%; object-fit: contain; }
   .pick .thumbs { display: flex; gap: 4px; }
   .pick .thumbs img { max-height: 36px; }
-  textarea { font: inherit; font-size: 16px; line-height: 1.6; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream); color: var(--ink); width: 100%; min-height: 170px; resize: vertical; }
+  textarea { font: inherit; font-size: 16px; line-height: 1.6; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream); color: var(--ink); width: 100%; min-height: 150px; resize: vertical; }
   .placeRow { display: grid; gap: 6px; }
   .placeRow[hidden] { display: none; }
   .linkish { justify-self: end; background: none; border: 0; padding: 0 2px; font: inherit; font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -120,9 +133,10 @@
 
 <div class="sheet" id="sheet">
   <form class="panel" id="addForm">
-    <div class="pick">
+    <p class="title" id="sheetTitle"></p>
+    <div class="pick" id="pick">
       <label><b id="mainName">Bag</b><span id="bagHint">tap to add</span><input id="fPhoto" type="file" accept="image/*"></label>
-      <label><b id="extraName">Pieces</b><span id="piecesHint">optional, up to 5</span><input id="fPieces" type="file" accept="image/*" multiple></label>
+      <label id="piecesBox"><b>Pieces</b><span id="piecesHint">optional, up to 5</span><input id="fPieces" type="file" accept="image/*" multiple></label>
     </div>
     <button type="button" class="linkish" id="clearPieces" hidden>remove all pieces</button>
     <textarea id="fNotes"></textarea>
@@ -156,21 +170,19 @@
 
 <script>
   // ---- Where the site lives ----
-  const GH_OWNER = "Atomicxmeg", GH_REPO = "i-fucking-ate", GH_BRANCH = "main";
-  const TOKKEY = "ifa-github-key", CATKEY = "ifa-category";
+  const GH_OWNER = "Atomicxmeg", GH_REPO = "I-fucking-ate", GH_BRANCH = "main";
+  const TOKKEY = "ifa-github-key";
   const $ = id => document.getElementById(id);
   const svg = s => "data:image/svg+xml;utf8," + encodeURIComponent(s);
 
   const CATS = {
+    food: {
+      placeholder: "tonkotsu ramen\nwaited 40 min, worth it\nbroth 9/10\nnoodles 8/10\nregret 0/10",
+      empty: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 260" width="340" height="260"><ellipse cx="170" cy="150" rx="150" ry="90" fill="#e9dcc6" stroke="#cdbb9d" stroke-width="3"/><ellipse cx="170" cy="146" rx="100" ry="56" fill="#f4ede0" stroke="#cdbb9d" stroke-width="2"/></svg>')
+    },
     candy: {
-      main: "Bag", extra: "Pieces",
       placeholder: "Hi-Chew Premium grape\nhigh hopes for this one\ncrunchy 5/10\nteeth hurt 10/10\ngooey 7/10",
       empty: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" width="300" height="380"><path d="M40 30 L260 30 L250 60 L265 340 Q150 360 35 340 L50 60 Z" fill="#e9dcc6" stroke="#cdbb9d" stroke-width="3"/><path d="M40 30 L260 30" stroke="#cdbb9d" stroke-width="10" stroke-dasharray="6 6"/></svg>')
-    },
-    food: {
-      main: "Photo", extra: "More pics",
-      placeholder: "tonkotsu ramen, tiny shop in sapporo\nwaited 40 min, worth it\nbroth 9/10\nnoodles 8/10\nregret 0/10",
-      empty: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 260" width="340" height="260"><ellipse cx="170" cy="150" rx="150" ry="90" fill="#e9dcc6" stroke="#cdbb9d" stroke-width="3"/><ellipse cx="170" cy="146" rx="100" ry="56" fill="#f4ede0" stroke="#cdbb9d" stroke-width="2"/></svg>')
     }
   };
 
@@ -178,6 +190,7 @@
   let token = null; try { token = localStorage.getItem(TOKKEY); } catch (e) {}
   let isOwner = false;
   let all = [], items = [], cat = "food", index = 0, isSample = true, editing = null, arr = null;
+  const front = {};                          // which dish of a meal is in front, by entry id
   const localSrc = {};                       // freshly uploaded images, shown until GitHub Pages catches up
   const src = p => localSrc[p] || p;
 
@@ -186,12 +199,15 @@
     clearTimeout(toast.t); toast.t = setTimeout(() => el.style.display = "none", ms);
   }
   const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const firstLine = s => (s || "").split("\n")[0] || "entry";
 
   // Pieces keep a spot around the bag: x/y as % of the bag's box, size as % of bag width, plus a tilt.
   function normPieces(list) {
     const spots = [[-6, 72, -12], [98, 22, 14], [94, 88, -8], [0, 8, 10], [50, 106, 0]];
     return (list || []).map((p, j) => typeof p === "string" ? { src: p, x: spots[j % 5][0], y: spots[j % 5][1], s: 24, r: spots[j % 5][2] } : p);
   }
+  // A meal is the main photo + notes, then any extra dishes.
+  const dishesOf = c => [{ photo: c.photo, notes: c.notes }, ...(c.more || [])];
 
   // ---- GitHub ----
   function b64FromText(str) {
@@ -233,6 +249,7 @@
       .catch(e => toast("Didn't save to GitHub (" + e.message + "). Try again."));
   }
   const imgFile = p => p && p.startsWith("images/");
+  const delFiles = paths => paths.filter(imgFile).map(path => ({ path, del: true }));
 
   async function loadData() {
     if (token) {
@@ -249,25 +266,60 @@
 
   // ---- Render ----
   const track = $("track");
+  const PIN = '<svg viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0C3.6 0 0 3.5 0 7.9 0 13.6 8 22 8 22s8-8.4 8-14.1C16 3.5 12.4 0 8 0zm0 10.8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>';
+  const SLOTS = [[-38, -32], [38, -32], [-42, 30], [42, 30]];
+  function dishStyle(k, f, n) {
+    const r = (k - f + n) % n;
+    if (r === 0) return { transform: "translate(-50%, -50%) scale(1)", zIndex: 3, opacity: 1 };
+    const [x, y] = SLOTS[(r - 1) % SLOTS.length];
+    return { transform: `translate(calc(-50% + ${x}%), calc(-50% + ${y}%)) scale(.36)`, zIndex: 1, opacity: .9 };
+  }
+  const styleStr = o => `transform:${o.transform};z-index:${o.zIndex};opacity:${o.opacity}`;
+
+  function stageHTML(c) {
+    const ds = dishesOf(c);
+    if (ds.length > 1) {
+      const f = Math.min(front[c.id] || 0, ds.length - 1);
+      return `<div class="meal">${ds.map((d, k) => `<div class="dish${k === f ? " front" : ""}" data-k="${k}" style="${styleStr(dishStyle(k, f, ds.length))}"><img src="${esc(src(d.photo))}" alt="" style="animation-delay:${(-k * 1.1).toFixed(1)}s"></div>`).join("")}</div>`;
+    }
+    return `<div class="art">
+      <div class="float">${c.photo ? `<img src="${esc(src(c.photo))}" alt="">` : ""}</div>
+      ${(c.pieces || []).map((p, j) => `<span class="pc" data-j="${j}" style="left:${p.x}%;top:${p.y}%;width:${p.s}%;--r:${p.r}deg"><img src="${esc(src(p.src))}" alt="" draggable="false" style="animation-delay:${(-j * 0.9).toFixed(1)}s"></span>`).join("")}
+    </div>`;
+  }
   function render() {
     items = all.filter(c => c.cat === cat);
     isSample = !items.length;
-    const list = isSample ? [{ photo: CATS[cat].empty, pieces: [], notes: isOwner ? "nothing here yet\ntap + up top to add some" : "nothing here yet" }] : items;
-    track.innerHTML = list.map((c, i) => `
+    const list = isSample ? [{ id: "empty", photo: CATS[cat].empty, pieces: [], more: [], notes: isOwner ? "nothing here yet\ntap + up top to add some" : "nothing here yet" }] : items;
+    track.innerHTML = list.map((c, i) => {
+      const ds = dishesOf(c), f = Math.min(front[c.id] || 0, ds.length - 1);
+      const links = [`<button class="edit" data-i="${i}">edit</button>`];
+      if (cat === "food") links.push(`<button class="edit adddish" data-i="${i}">add dish</button>`);
+      if (cat === "candy" && c.pieces && c.pieces.length && ds.length === 1) links.push(`<button class="edit arrange" data-i="${i}">arrange</button>`);
+      return `
       <section class="slide">
-        <div class="stage">
-          <div class="art">
-            <div class="float">${c.photo ? `<img src="${esc(src(c.photo))}" alt="">` : ""}</div>
-            ${(c.pieces || []).map((p, j) => `<span class="pc" data-j="${j}" style="left:${p.x}%;top:${p.y}%;width:${p.s}%;--r:${p.r}deg"><img src="${esc(src(p.src))}" alt="" draggable="false" style="animation-delay:${(-j * 0.9).toFixed(1)}s"></span>`).join("")}
-          </div>
-        </div>
-        <div class="notes">${esc(c.notes)}</div>
-        ${c.place ? `<a class="place" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.place)}" target="_blank" rel="noopener"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0C3.6 0 0 3.5 0 7.9 0 13.6 8 22 8 22s8-8.4 8-14.1C16 3.5 12.4 0 8 0zm0 10.8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>${esc(c.place)}</a>` : ""}
-        ${isSample || !isOwner ? "" : `<div class="links"><button class="edit" data-i="${i}">edit</button>${c.pieces && c.pieces.length ? `<button class="edit arrange" data-i="${i}">arrange</button>` : ""}</div>`}
-      </section>`).join("");
+        <div class="stage">${stageHTML(c)}</div>
+        <div class="notes">${esc(ds[f].notes)}</div>
+        ${c.place ? `<a class="place" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.place)}" target="_blank" rel="noopener">${PIN}${esc(c.place)}</a>` : ""}
+        ${isSample || !isOwner ? "" : `<div class="links">${links.join("")}</div>`}
+      </section>`;
+    }).join("");
     $("arrows").style.display = list.length > 1 ? "flex" : "none";
     mark();
   }
+  // Bring a dish of a meal to the front, sliding the rest around behind it.
+  function showDish(slide, c, k) {
+    const ds = dishesOf(c); front[c.id] = k;
+    slide.querySelectorAll(".dish").forEach(el => {
+      const j = +el.dataset.k, o = dishStyle(j, k, ds.length);
+      el.style.transform = o.transform; el.style.zIndex = o.zIndex; el.style.opacity = o.opacity;
+      el.classList.toggle("front", j === k);
+    });
+    const n = slide.querySelector(".notes");
+    n.style.opacity = 0;
+    setTimeout(() => { n.textContent = ds[k].notes; n.style.opacity = ""; }, 220);
+  }
+
   function setCat(c) {
     cat = c; $("cat").value = c; $("catLabel").textContent = c;
     document.title = c + " i fucking ate";
@@ -283,7 +335,7 @@
     $("prev").disabled = index === 0;
     $("next").disabled = index >= n - 1;
   }
-  // Gentle arc: candies off to the side dip down, tilt outward, and shrink a little.
+  // Gentle arc: entries off to the side dip down, tilt outward, and shrink a little.
   function curve() {
     const vc = track.scrollLeft + track.clientWidth / 2;
     [...track.children].forEach(s => {
@@ -318,11 +370,15 @@
 
   track.addEventListener("click", e => {
     const sl = e.target.closest(".slide");
-    if (!arr && sl && !sl.classList.contains("active")) { go([...track.children].indexOf(sl)); return; }
+    if (!sl) return;
+    const i = [...track.children].indexOf(sl);
+    if (!arr && !sl.classList.contains("active")) { go(i); return; }
+    const dish = e.target.closest(".dish");
+    if (dish && !dish.classList.contains("front") && !isSample) { showDish(sl, items[i], +dish.dataset.k); return; }
     const ar = e.target.closest(".arrange");
-    if (ar) { startArrange(+ar.dataset.i); return; }
-    const ed = e.target.closest(".edit");
-    if (ed) openSheet(+ed.dataset.i);
+    if (ar) { startArrange(i); return; }
+    if (e.target.closest(".adddish")) { openSheet(i, "dish"); return; }
+    if (e.target.closest(".edit")) openSheet(i, "edit");
   });
 
   // ---- See all ----
@@ -338,7 +394,7 @@
     go(+t.dataset.i, false); closeAll();
   });
 
-  // ---- Arrange pieces (owner) ----
+  // ---- Arrange candy pieces (owner) ----
   function selectPiece(el) {
     if (!arr) return;
     arr.slide.querySelectorAll(".pc.sel").forEach(x => x.classList.remove("sel"));
@@ -387,7 +443,7 @@
     if (t === "remove") {
       c.pieces.splice(j, 1);
       endArrange(); render(); go(i, false);
-      persist("Remove a piece", imgFile(p.src) ? [{ path: p.src, del: true }] : []);
+      persist("Remove a piece", delFiles([p.src]));
       if (c.pieces.length) startArrange(i);
       return;
     }
@@ -398,23 +454,42 @@
   });
 
   // ---- Add / edit (owner) ----
+  // editing: null (new entry), { i, mode: "edit", k } (edit dish k of entry i), { i, mode: "dish" } (add a dish to entry i)
   const sheet = $("sheet");
   let clearPiecesFlag = false;
   function setBagPreview(s) { $("bagHint").innerHTML = s ? `<img src="${esc(s)}" alt="">` : "tap to add"; }
   function setPiecesPreview(list) { $("piecesHint").innerHTML = list && list.length ? `<span class="thumbs">${list.map(p => `<img src="${esc(p)}" alt="">`).join("")}</span>` : "optional, up to 5"; }
-  function openSheet(i = null) {
+  function openSheet(i = null, mode = "edit") {
     if (!isOwner) return;
-    editing = i; $("addForm").reset();
+    $("addForm").reset();
     const c = i !== null ? items[i] : null;
-    $("mainName").textContent = CATS[cat].main; $("extraName").textContent = CATS[cat].extra;
+    const k = c ? Math.min(front[c.id] || 0, dishesOf(c).length - 1) : 0;
+    editing = c ? { i, mode, k } : null;
+    const isCandy = cat === "candy", addingDish = !!editing && mode === "dish";
+    const d = c && !addingDish ? dishesOf(c)[k] : null;
+    const isMeal = !!c && dishesOf(c).length > 1;
+    $("sheetTitle").textContent = !c ? (isCandy ? "New candy" : "New food") : addingDish ? "Add a dish to this meal" : isMeal ? "Edit this dish" : "Edit";
+    $("mainName").textContent = isCandy ? "Bag" : "Photo";
+    const showPieces = isCandy && (!c || (k === 0 && !addingDish));
+    $("piecesBox").hidden = !showPieces; $("pick").classList.toggle("solo", !showPieces);
     $("fNotes").placeholder = CATS[cat].placeholder;
-    $("fNotes").value = c ? c.notes : "";
-    $("fPlace").value = c ? (c.place || "") : ""; $("placeRow").hidden = cat !== "food";
-    setBagPreview(c ? src(c.photo) : ""); setPiecesPreview(c ? c.pieces.map(p => src(p.src)) : []);
-    $("deleteCur").hidden = !c;
-    clearPiecesFlag = false; $("clearPieces").hidden = !(c && c.pieces.length);
+    $("fNotes").value = d ? d.notes : "";
+    setBagPreview(d ? src(d.photo) : "");
+    setPiecesPreview(showPieces && c ? c.pieces.map(p => src(p.src)) : []);
+    $("placeRow").hidden = isCandy;
+    $("fPlace").value = c ? (c.place || "") : "";
+    $("deleteCur").hidden = !c || addingDish;
+    $("deleteCur").textContent = isMeal ? "Delete dish" : "Delete";
+    clearPiecesFlag = false; $("clearPieces").hidden = !(showPieces && c && c.pieces.length);
     sheet.classList.add("open");
   }
+  $("openAdd").onclick = () => openSheet(null);
+  $("cancel").onclick = () => sheet.classList.remove("open");
+  sheet.addEventListener("click", e => { if (e.target === sheet) sheet.classList.remove("open"); });
+  $("clearPieces").onclick = () => { clearPiecesFlag = true; $("fPieces").value = ""; setPiecesPreview([]); $("clearPieces").hidden = true; };
+  $("fPhoto").addEventListener("change", e => { const f = e.target.files[0]; if (f) setBagPreview(URL.createObjectURL(f)); });
+  $("fPieces").addEventListener("change", e => setPiecesPreview([...e.target.files].slice(0, 5).map(f => URL.createObjectURL(f))));
+
   // Fill the place from the phone's location, named via OpenStreetMap.
   $("hereBtn").onclick = () => {
     const btn = $("hereBtn");
@@ -435,12 +510,6 @@
     }, () => { toast("Couldn't get your location. Check that Safari is allowed to use it."); btn.textContent = "use where I am"; },
     { enableHighAccuracy: true, timeout: 12000 });
   };
-  $("openAdd").onclick = () => openSheet(null);
-  $("cancel").onclick = () => sheet.classList.remove("open");
-  sheet.addEventListener("click", e => { if (e.target === sheet) sheet.classList.remove("open"); });
-  $("clearPieces").onclick = () => { clearPiecesFlag = true; $("fPieces").value = ""; setPiecesPreview([]); $("clearPieces").hidden = true; };
-  $("fPhoto").addEventListener("change", e => { const f = e.target.files[0]; if (f) setBagPreview(URL.createObjectURL(f)); });
-  $("fPieces").addEventListener("change", e => setPiecesPreview([...e.target.files].slice(0, 5).map(f => URL.createObjectURL(f))));
 
   // Shrink photos before uploading. Keeps transparency.
   function shrink(file, maxSide) {
@@ -476,42 +545,61 @@
   $("addForm").addEventListener("submit", async e => {
     e.preventDefault();
     const f = $("fPhoto").files[0];
-    if (!f && editing === null) { toast("Add a photo first."); return; }
+    const needsPhoto = !editing || editing.mode === "dish";
+    if (!f && needsPhoto) { toast("Add a photo first."); return; }
     const saveBtn = $("saveBtn");
     saveBtn.disabled = true; saveBtn.textContent = "Saving…";
-    const files = [];
-    const stamp = Date.now().toString(36);
-    const id = editing !== null ? items[editing].id : stamp;
-    const pieceFiles = [...$("fPieces").files].slice(0, 5);
+    const files = [], stamp = Date.now().toString(36);
+    const c = editing ? items[editing.i] : null;
+    const id = c ? c.id : stamp;
+    const pieceFiles = $("piecesBox").hidden ? [] : [...$("fPieces").files].slice(0, 5);
     const photoUrl = f ? await shrink(f, 900) : "";
     const pieceUrls = (await Promise.all(pieceFiles.map(p => shrink(p, 300)))).filter(Boolean);
-    const photo = photoUrl ? stage(photoUrl, `${id}-bag-${stamp}`, files) : null;
+    const photo = photoUrl ? stage(photoUrl, `${id}-${cat === "candy" ? "bag" : "dish"}-${stamp}`, files) : null;
     const pieces = normPieces(pieceUrls.map((u, j) => stage(u, `${id}-piece${j + 1}-${stamp}`, files)));
     const notes = $("fNotes").value.trim();
     const place = cat === "food" ? $("fPlace").value.trim() : "";
     let at, msg;
-    if (editing !== null) {
-      const c = items[editing];
-      c.notes = notes; c.place = place;
-      if (photo) { if (imgFile(c.photo)) files.push({ path: c.photo, del: true }); c.photo = photo; }
-      if (clearPiecesFlag || pieceFiles.length) { c.pieces.forEach(p => imgFile(p.src) && files.push({ path: p.src, del: true })); c.pieces = pieces; }
-      at = editing; editing = null; msg = "Edit " + (notes.split("\n")[0] || "entry");
+    if (!c) {
+      all.push({ id, cat, photo, pieces, notes, place, more: [] });
+      at = all.filter(x => x.cat === cat).length - 1; msg = "Add " + firstLine(notes);
+    } else if (editing.mode === "dish") {
+      c.more = c.more || []; c.more.push({ photo, notes });
+      if (cat === "food") c.place = place;
+      front[c.id] = c.more.length;
+      at = editing.i; msg = "Add a dish to " + firstLine(c.notes);
     } else {
-      all.push({ id, cat, photo, pieces, notes, place });
-      at = all.filter(c => c.cat === cat).length - 1; msg = "Add " + (notes.split("\n")[0] || "entry");
+      const k = editing.k, d = k === 0 ? c : c.more[k - 1];
+      d.notes = notes;
+      if (photo) { files.push(...delFiles([d.photo])); d.photo = photo; }
+      if (cat === "food") c.place = place;
+      if (k === 0 && cat === "candy" && (clearPiecesFlag || pieceFiles.length)) { files.push(...delFiles(c.pieces.map(p => p.src))); c.pieces = pieces; }
+      at = editing.i; msg = "Edit " + firstLine(notes);
     }
+    editing = null;
     sheet.classList.remove("open");
     saveBtn.disabled = false; saveBtn.textContent = "Save";
     render(); go(at, false);
     persist(msg, files);
   });
   $("deleteCur").onclick = () => {
-    if (editing === null) return;
-    const c = items[editing];
-    const files = [c.photo, ...c.pieces.map(p => p.src)].filter(imgFile).map(path => ({ path, del: true }));
-    all.splice(all.indexOf(c), 1); editing = null;
-    sheet.classList.remove("open"); render(); go(Math.min(index, items.length - 1), false);
-    persist("Delete " + (c.notes.split("\n")[0] || "entry"), files);
+    if (!editing || editing.mode === "dish") return;
+    const c = items[editing.i], k = editing.k, i = editing.i;
+    let files, msg;
+    if (k > 0) {
+      const [d] = c.more.splice(k - 1, 1);
+      files = delFiles([d.photo]); msg = "Remove a dish from " + firstLine(c.notes);
+    } else if (c.more && c.more.length) {
+      files = delFiles([c.photo]);
+      const m = c.more.shift(); c.photo = m.photo; c.notes = m.notes;
+      msg = "Remove a dish from " + firstLine(c.notes);
+    } else {
+      files = delFiles([c.photo, ...(c.pieces || []).map(p => p.src)]);
+      all.splice(all.indexOf(c), 1); msg = "Delete " + firstLine(c.notes);
+    }
+    front[c.id] = 0; editing = null;
+    sheet.classList.remove("open"); render(); go(Math.min(i, items.length - 1), false);
+    persist(msg, files);
   };
 
   // ---- Owner key: visit the site with #owner on the end ----
@@ -530,7 +618,11 @@
   // ---- Start ----
   setCat(cat);
   loadData().then(data => {
-    all = (Array.isArray(data) ? data : []).map(c => ({ id: c.id, cat: c.cat === "food" ? "food" : "candy", photo: c.photo || "", pieces: normPieces(c.pieces), notes: c.notes || "", place: c.place || "" }));
+    all = (Array.isArray(data) ? data : []).map(c => ({
+      id: c.id, cat: c.cat === "food" ? "food" : "candy",
+      photo: c.photo || "", pieces: normPieces(c.pieces), notes: c.notes || "", place: c.place || "",
+      more: (c.more || []).filter(d => d && d.photo)
+    }));
     document.body.classList.toggle("owner", isOwner);
     setCat(cat);
     maybeAskKey();
