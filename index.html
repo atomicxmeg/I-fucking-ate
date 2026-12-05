@@ -136,7 +136,7 @@
     <p class="title" id="sheetTitle"></p>
     <div class="pick" id="pick">
       <label><b id="mainName">Bag</b><span id="bagHint">tap to add</span><input id="fPhoto" type="file" accept="image/*"></label>
-      <label id="piecesBox"><b>Pieces</b><span id="piecesHint">optional, up to 5</span><input id="fPieces" type="file" accept="image/*" multiple></label>
+      <label id="piecesBox"><b id="extraName">Pieces</b><span id="piecesHint">optional, up to 5</span><input id="fPieces" type="file" accept="image/*" multiple></label>
     </div>
     <button type="button" class="linkish" id="clearPieces" hidden>remove all pieces</button>
     <textarea id="fNotes"></textarea>
@@ -294,12 +294,11 @@
     track.innerHTML = list.map((c, i) => {
       const ds = dishesOf(c), f = Math.min(front[c.id] || 0, ds.length - 1);
       const links = [`<button class="edit" data-i="${i}">edit</button>`];
-      if (cat === "food") links.push(`<button class="edit adddish" data-i="${i}">add dish</button>`);
       if (cat === "candy" && c.pieces && c.pieces.length && ds.length === 1) links.push(`<button class="edit arrange" data-i="${i}">arrange</button>`);
       return `
       <section class="slide">
         <div class="stage">${stageHTML(c)}</div>
-        <div class="notes">${esc(ds[f].notes)}</div>
+        <div class="notes">${esc(ds[f].notes || ds[0].notes)}</div>
         ${c.place ? `<a class="place" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.place)}" target="_blank" rel="noopener">${PIN}${esc(c.place)}</a>` : ""}
         ${isSample || !isOwner ? "" : `<div class="links">${links.join("")}</div>`}
       </section>`;
@@ -317,7 +316,7 @@
     });
     const n = slide.querySelector(".notes");
     n.style.opacity = 0;
-    setTimeout(() => { n.textContent = ds[k].notes; n.style.opacity = ""; }, 220);
+    setTimeout(() => { n.textContent = ds[k].notes || ds[0].notes; n.style.opacity = ""; }, 220);
   }
 
   function setCat(c) {
@@ -458,7 +457,8 @@
   const sheet = $("sheet");
   let clearPiecesFlag = false;
   function setBagPreview(s) { $("bagHint").innerHTML = s ? `<img src="${esc(s)}" alt="">` : "tap to add"; }
-  function setPiecesPreview(list) { $("piecesHint").innerHTML = list && list.length ? `<span class="thumbs">${list.map(p => `<img src="${esc(p)}" alt="">`).join("")}</span>` : "optional, up to 5"; }
+  const extraHint = () => cat === "candy" ? "optional, up to 5" : "optional, pick several";
+  function setPiecesPreview(list) { $("piecesHint").innerHTML = list && list.length ? `<span class="thumbs">${list.map(p => `<img src="${esc(p)}" alt="">`).join("")}</span>` : extraHint(); }
   function openSheet(i = null, mode = "edit") {
     if (!isOwner) return;
     $("addForm").reset();
@@ -470,17 +470,18 @@
     const isMeal = !!c && dishesOf(c).length > 1;
     $("sheetTitle").textContent = !c ? (isCandy ? "New candy" : "New food") : addingDish ? "Add a dish to this meal" : isMeal ? "Edit this dish" : "Edit";
     $("mainName").textContent = isCandy ? "Bag" : "Photo";
-    const showPieces = isCandy && (!c || (k === 0 && !addingDish));
+    const showPieces = !c || (k === 0 && !addingDish);
+    $("extraName").textContent = isCandy ? "Pieces" : (c && isMeal ? "Add more dishes" : "Other dishes");
     $("piecesBox").hidden = !showPieces; $("pick").classList.toggle("solo", !showPieces);
     $("fNotes").placeholder = CATS[cat].placeholder;
     $("fNotes").value = d ? d.notes : "";
     setBagPreview(d ? src(d.photo) : "");
-    setPiecesPreview(showPieces && c ? c.pieces.map(p => src(p.src)) : []);
+    setPiecesPreview(isCandy && showPieces && c ? c.pieces.map(p => src(p.src)) : []);
     $("placeRow").hidden = isCandy;
     $("fPlace").value = c ? (c.place || "") : "";
     $("deleteCur").hidden = !c || addingDish;
     $("deleteCur").textContent = isMeal ? "Delete dish" : "Delete";
-    clearPiecesFlag = false; $("clearPieces").hidden = !(showPieces && c && c.pieces.length);
+    clearPiecesFlag = false; $("clearPieces").hidden = !(isCandy && showPieces && c && c.pieces.length);
     sheet.classList.add("open");
   }
   $("openAdd").onclick = () => openSheet(null);
@@ -488,7 +489,7 @@
   sheet.addEventListener("click", e => { if (e.target === sheet) sheet.classList.remove("open"); });
   $("clearPieces").onclick = () => { clearPiecesFlag = true; $("fPieces").value = ""; setPiecesPreview([]); $("clearPieces").hidden = true; };
   $("fPhoto").addEventListener("change", e => { const f = e.target.files[0]; if (f) setBagPreview(URL.createObjectURL(f)); });
-  $("fPieces").addEventListener("change", e => setPiecesPreview([...e.target.files].slice(0, 5).map(f => URL.createObjectURL(f))));
+  $("fPieces").addEventListener("change", e => setPiecesPreview([...e.target.files].slice(0, cat === "candy" ? 5 : 8).map(f => URL.createObjectURL(f))));
 
   // Fill the place from the phone's location, named via OpenStreetMap.
   $("hereBtn").onclick = () => {
@@ -552,16 +553,18 @@
     const files = [], stamp = Date.now().toString(36);
     const c = editing ? items[editing.i] : null;
     const id = c ? c.id : stamp;
-    const pieceFiles = $("piecesBox").hidden ? [] : [...$("fPieces").files].slice(0, 5);
+    const isCandy = cat === "candy";
+    const pieceFiles = $("piecesBox").hidden ? [] : [...$("fPieces").files].slice(0, isCandy ? 5 : 8);
     const photoUrl = f ? await shrink(f, 900) : "";
-    const pieceUrls = (await Promise.all(pieceFiles.map(p => shrink(p, 300)))).filter(Boolean);
+    const pieceUrls = (await Promise.all(pieceFiles.map(p => shrink(p, isCandy ? 300 : 900)))).filter(Boolean);
     const photo = photoUrl ? stage(photoUrl, `${id}-${cat === "candy" ? "bag" : "dish"}-${stamp}`, files) : null;
-    const pieces = normPieces(pieceUrls.map((u, j) => stage(u, `${id}-piece${j + 1}-${stamp}`, files)));
+    const pieces = isCandy ? normPieces(pieceUrls.map((u, j) => stage(u, `${id}-piece${j + 1}-${stamp}`, files))) : [];
+    const extraDishes = isCandy ? [] : pieceUrls.map((u, j) => ({ photo: stage(u, `${id}-dish${j + 2}-${stamp}`, files), notes: "" }));
     const notes = $("fNotes").value.trim();
     const place = cat === "food" ? $("fPlace").value.trim() : "";
     let at, msg;
     if (!c) {
-      all.push({ id, cat, photo, pieces, notes, place, more: [] });
+      all.push({ id, cat, photo, pieces, notes, place, more: extraDishes });
       at = all.filter(x => x.cat === cat).length - 1; msg = "Add " + firstLine(notes);
     } else if (editing.mode === "dish") {
       c.more = c.more || []; c.more.push({ photo, notes });
@@ -573,6 +576,7 @@
       d.notes = notes;
       if (photo) { files.push(...delFiles([d.photo])); d.photo = photo; }
       if (cat === "food") c.place = place;
+      if (k === 0 && extraDishes.length) { c.more = (c.more || []).concat(extraDishes); }
       if (k === 0 && cat === "candy" && (clearPiecesFlag || pieceFiles.length)) { files.push(...delFiles(c.pieces.map(p => p.src))); c.pieces = pieces; }
       at = editing.i; msg = "Edit " + firstLine(notes);
     }
