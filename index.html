@@ -34,6 +34,8 @@
   .stage { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; transform-origin: 50% 100%; will-change: transform; }
   .float { animation: bob 4.5s ease-in-out infinite; }
   .float img { display: block; max-height: 48vh; max-width: min(66vw, 380px); object-fit: contain; }
+  /* Soft film: one gentle warm, faded grade on every photo so they read as a set. */
+  .float img, .pc img, .dish img, .tile img { filter: sepia(.18) saturate(.82) contrast(.92) brightness(1.04); }
   @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-16px) rotate(1.5deg); } }
 
   /* Candy pieces */
