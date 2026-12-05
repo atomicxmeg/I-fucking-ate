@@ -81,7 +81,7 @@
   "cat": "food",
   "photo": "images/mxaihzz9-dish-mxaihzz9.png",
   "pieces": [],
-  "notes": "meat and a garlic rice that all garlic rices should aspire to be \n& a million eggs for dipping.",
+  "notes": "meat and a garlic rice that all garlic rices should aspire to be \n& a million eggs for dipping",
   "place": "Yakiniku Horumon Bondz",
   "more": [
    {
@@ -90,6 +90,10 @@
    },
    {
     "photo": "images/mxaihzz9-dish3-mxaihzz9.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxaihzz9-dish2-mxaiq4lw.png",
     "notes": ""
    }
   ]
