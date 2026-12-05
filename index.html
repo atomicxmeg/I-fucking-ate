@@ -36,6 +36,8 @@
   .float img { display: block; max-height: 48vh; max-width: min(66vw, 380px); object-fit: contain; }
   /* Soft film: one gentle warm, faded grade on every photo so they read as a set. */
   .float img, .pc img, .dish img, .tile img { filter: sepia(.18) saturate(.82) contrast(.92) brightness(1.04); }
+  /* Food gets the opposite: richer color so dishes look appetizing. */
+  body.cat-food .float img, body.cat-food .dish img, body.cat-food .tile img { filter: saturate(1.22) contrast(1.06) brightness(1.03); }
   @keyframes bob { 0%,100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-16px) rotate(1.5deg); } }
 
   /* Candy pieces */
@@ -346,6 +348,7 @@
 
   function setCat(c) {
     cat = c; $("cat").value = c; $("catLabel").textContent = c;
+    document.body.classList.toggle("cat-food", c === "food");
     document.title = c + " i fucking ate";
     index = 0; render(); go(0, false);
     if (document.body.classList.contains("showall")) openAll();
