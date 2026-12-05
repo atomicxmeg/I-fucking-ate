@@ -43,7 +43,9 @@
   .pc.sel { outline: 1px dashed var(--muted); outline-offset: 4px; border-radius: 6px; }
   .notes { width: 260px; max-width: 100%; text-wrap: pretty; text-align: center; font-size: 13px; line-height: 1.7; white-space: pre-line; transition: opacity .3s ease; }
   .links { display: flex; gap: 4px; justify-content: center; transition: opacity .3s ease; }
-  .slide:not(.active) .notes, .slide:not(.active) .links { opacity: 0; pointer-events: none; }
+  .place { display: inline-flex; align-items: center; gap: 4px; margin-top: -8px; font-size: 10.5px; letter-spacing: .05em; color: var(--muted); text-decoration: none; transition: opacity .3s ease; max-width: 100%; }
+  .place svg { width: 8px; height: 11px; flex: 0 0 auto; fill: #d6c3a0; }
+  .slide:not(.active) .notes, .slide:not(.active) .links, .slide:not(.active) .place { opacity: 0; pointer-events: none; }
   .edit { background: none; border: 0; padding: 6px 10px; font: inherit; font-size: 11px; letter-spacing: .12em; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 760px) {
     .slide { gap: 16px; }
@@ -78,7 +80,7 @@
   .sheet.open { display: flex; }
   .panel { background: var(--card); border-radius: 18px; padding: 20px; width: 100%; max-width: 420px; max-height: 100%; overflow-y: auto; display: grid; gap: 12px; }
   .panel p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
-  .panel input[type=password] { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); color: var(--ink); width: 100%; }
+  .panel input[type=password], .panel input[type=text] { font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); color: var(--ink); width: 100%; }
   .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .pick label { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 92px; border: 1px dashed var(--line); border-radius: 12px; background: var(--cream); font-size: 12px; color: var(--muted); cursor: pointer; text-align: center; padding: 8px; overflow: hidden; }
   .pick label b { font-weight: 500; color: var(--ink); font-size: 13px; }
@@ -122,6 +124,7 @@
     </div>
     <button type="button" class="linkish" id="clearPieces" hidden>remove all pieces</button>
     <textarea id="fNotes"></textarea>
+    <input id="fPlace" type="text" autocomplete="off" placeholder="where (optional), like Ichiran Shibuya" hidden>
     <div class="btns">
       <button type="button" class="btn ghost" id="deleteCur" hidden>Delete</button>
       <span>
@@ -254,6 +257,7 @@
           </div>
         </div>
         <div class="notes">${esc(c.notes)}</div>
+        ${c.place ? `<a class="place" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.place)}" target="_blank" rel="noopener"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0C3.6 0 0 3.5 0 7.9 0 13.6 8 22 8 22s8-8.4 8-14.1C16 3.5 12.4 0 8 0zm0 10.8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>${esc(c.place)}</a>` : ""}
         ${isSample || !isOwner ? "" : `<div class="links"><button class="edit" data-i="${i}">edit</button>${c.pieces && c.pieces.length ? `<button class="edit arrange" data-i="${i}">arrange</button>` : ""}</div>`}
       </section>`).join("");
     $("arrows").style.display = list.length > 1 ? "flex" : "none";
@@ -400,6 +404,7 @@
     $("mainName").textContent = CATS[cat].main; $("extraName").textContent = CATS[cat].extra;
     $("fNotes").placeholder = CATS[cat].placeholder;
     $("fNotes").value = c ? c.notes : "";
+    $("fPlace").value = c ? (c.place || "") : ""; $("fPlace").hidden = cat !== "food";
     setBagPreview(c ? src(c.photo) : ""); setPiecesPreview(c ? c.pieces.map(p => src(p.src)) : []);
     $("deleteCur").hidden = !c;
     clearPiecesFlag = false; $("clearPieces").hidden = !(c && c.pieces.length);
@@ -458,15 +463,16 @@
     const photo = photoUrl ? stage(photoUrl, `${id}-bag-${stamp}`, files) : null;
     const pieces = normPieces(pieceUrls.map((u, j) => stage(u, `${id}-piece${j + 1}-${stamp}`, files)));
     const notes = $("fNotes").value.trim();
+    const place = cat === "food" ? $("fPlace").value.trim() : "";
     let at, msg;
     if (editing !== null) {
       const c = items[editing];
-      c.notes = notes;
+      c.notes = notes; c.place = place;
       if (photo) { if (imgFile(c.photo)) files.push({ path: c.photo, del: true }); c.photo = photo; }
       if (clearPiecesFlag || pieceFiles.length) { c.pieces.forEach(p => imgFile(p.src) && files.push({ path: p.src, del: true })); c.pieces = pieces; }
       at = editing; editing = null; msg = "Edit " + (notes.split("\n")[0] || "entry");
     } else {
-      all.push({ id, cat, photo, pieces, notes });
+      all.push({ id, cat, photo, pieces, notes, place });
       at = all.filter(c => c.cat === cat).length - 1; msg = "Add " + (notes.split("\n")[0] || "entry");
     }
     sheet.classList.remove("open");
@@ -499,7 +505,7 @@
   // ---- Start ----
   setCat(cat);
   loadData().then(data => {
-    all = (Array.isArray(data) ? data : []).map(c => ({ id: c.id, cat: c.cat === "food" ? "food" : "candy", photo: c.photo || "", pieces: normPieces(c.pieces), notes: c.notes || "" }));
+    all = (Array.isArray(data) ? data : []).map(c => ({ id: c.id, cat: c.cat === "food" ? "food" : "candy", photo: c.photo || "", pieces: normPieces(c.pieces), notes: c.notes || "", place: c.place || "" }));
     document.body.classList.toggle("owner", isOwner);
     setCat(cat);
     maybeAskKey();
