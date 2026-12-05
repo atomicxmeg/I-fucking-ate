@@ -18,15 +18,6 @@
   ]
  },
  {
-  "id": "mxa1uy1c",
-  "cat": "candy",
-  "photo": "images/mxa1uy1c-bag-mxa1uy1c.png",
-  "pieces": [],
-  "notes": "",
-  "place": "",
-  "more": []
- },
- {
   "id": "mxag0prb",
   "cat": "candy",
   "photo": "images/mxag0prb-bag-mxag0prb.png",
@@ -57,7 +48,7 @@
   "cat": "candy",
   "photo": "images/mxag4r4v-bag-mxag4r4v.png",
   "pieces": [],
-  "notes": "thought this was gonna be weird\namazing though",
+  "notes": "thought this was gonna be weird\namazing though\nate a fistfull",
   "place": "",
   "more": []
  },
@@ -68,17 +59,17 @@
   "pieces": [
    {
     "src": "images/mxagaefl-piece1-mxagaefl.png",
-    "x": -6,
-    "y": 72,
-    "s": 24,
+    "x": 107.1,
+    "y": 52.8,
+    "s": 16,
     "r": -12
    },
    {
     "src": "images/mxagaefl-piece2-mxagaefl.png",
-    "x": 98,
-    "y": 22,
-    "s": 24,
-    "r": 14
+    "x": 111.8,
+    "y": 34.3,
+    "s": 16,
+    "r": 44
    }
   ],
   "notes": "I thought it was gonna be bad because there was math on the back",
