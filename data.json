@@ -60,5 +60,29 @@
   "notes": "thought this was gonna be weird\namazing though",
   "place": "",
   "more": []
+ },
+ {
+  "id": "mxagaefl",
+  "cat": "candy",
+  "photo": "images/mxagaefl-bag-mxagaefl.png",
+  "pieces": [
+   {
+    "src": "images/mxagaefl-piece1-mxagaefl.png",
+    "x": -6,
+    "y": 72,
+    "s": 24,
+    "r": -12
+   },
+   {
+    "src": "images/mxagaefl-piece2-mxagaefl.png",
+    "x": 98,
+    "y": 22,
+    "s": 24,
+    "r": 14
+   }
+  ],
+  "notes": "I thought it was gonna be bad because there was math on the back",
+  "place": "",
+  "more": []
  }
 ]
