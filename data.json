@@ -30,7 +30,7 @@
     "r": -12
    }
   ],
-  "notes": "texture 10/10\ncolor 10/10\nwhat I imagine a star would taste like\nsailor moon would eat this",
+  "notes": "texture 10/10\ncolor 10/10\nsailor moon would eat this",
   "place": "",
   "more": []
  },
@@ -93,5 +93,27 @@
   "notes": "20/10 melon flavor\n10/10 texture",
   "place": "",
   "more": []
+ },
+ {
+  "id": "mxaihzz9",
+  "cat": "food",
+  "photo": "images/mxaihzz9-dish-mxaihzz9.png",
+  "pieces": [],
+  "notes": "meat and a garlic rice that all garlic rices should aspire to be",
+  "place": "Yakiniku Horumon Bondz",
+  "more": [
+   {
+    "photo": "images/mxaihzz9-dish2-mxaihzz9.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxaihzz9-dish3-mxaihzz9.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxaihzz9-dish4-mxaihzz9.png",
+    "notes": ""
+   }
+  ]
  }
 ]
