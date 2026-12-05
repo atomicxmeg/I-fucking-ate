@@ -230,9 +230,11 @@
   async function commit(message, files) {
     const ref = await gh("/git/ref/heads/" + GH_BRANCH);
     const base = await gh("/git/commits/" + ref.object.sha);
+    // Only remove files that actually exist; removing a missing one makes GitHub reject the whole save.
+    const existing = new Set((await gh("/git/trees/" + base.tree.sha + "?recursive=1")).tree.map(t => t.path));
     const tree = [];
     for (const f of files) {
-      if (f.del) { tree.push({ path: f.path, mode: "100644", type: "blob", sha: null }); continue; }
+      if (f.del) { if (existing.has(f.path)) tree.push({ path: f.path, mode: "100644", type: "blob", sha: null }); continue; }
       const blob = await gh("/git/blobs", { method: "POST", body: JSON.stringify({ content: f.base64, encoding: "base64" }) });
       tree.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha });
     }
@@ -240,16 +242,23 @@
     const c = await gh("/git/commits", { method: "POST", body: JSON.stringify({ message, tree: t.sha, parents: [ref.object.sha] }) });
     await gh("/git/refs/heads/" + GH_BRANCH, { method: "PATCH", body: JSON.stringify({ sha: c.sha }) });
   }
-  let chain = Promise.resolve();
+  // Photos that haven't reached GitHub yet stay queued here and ride along with the next save,
+  // so a failed save never leaves an entry pointing at a photo that isn't there.
+  let chain = Promise.resolve(), pending = [];
   function persist(message, files = []) {
     if (!isOwner) return;
-    const data = JSON.stringify(all, null, 1);
+    for (const f of files) {
+      if (f.del && pending.some(p => p.path === f.path && !p.del)) { pending = pending.filter(p => p.path !== f.path); continue; }
+      pending = pending.filter(p => p.path !== f.path); pending.push(f);
+    }
     toast("Saving…", 60000);
-    chain = chain
-      .then(() => commit(message, [...files, { path: "data.json", base64: b64FromText(data) }])
-        .catch(() => new Promise(r => setTimeout(r, 1500)).then(() => commit(message, [...files, { path: "data.json", base64: b64FromText(data) }]))))
-      .then(() => toast("Saved. Live for everyone in about a minute."))
-      .catch(e => toast("Didn't save to GitHub (" + e.message + "). Try again."));
+    chain = chain.then(async () => {
+      const batch = pending.slice(), data = JSON.stringify(all, null, 1);
+      const run = () => commit(message, [...batch, { path: "data.json", base64: b64FromText(data) }]);
+      try { await run(); } catch (e) { await new Promise(r => setTimeout(r, 1500)); await run(); }
+      pending = pending.filter(p => !batch.includes(p));
+      toast("Saved. Live for everyone in about a minute.");
+    }).catch(e => toast("Didn't save to GitHub (" + e.message + "). It'll try again with your next change."));
   }
   const imgFile = p => p && p.startsWith("images/");
   const delFiles = paths => paths.filter(imgFile).map(path => ({ path, del: true }));
