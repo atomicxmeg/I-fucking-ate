@@ -99,7 +99,7 @@
 
 <header>
   <button class="allbtn" id="allBtn" aria-label="See all">all</button>
-  <div class="logo"><label class="pickcat"><span id="catLabel">candies</span><span class="caret">&#9662;</span><select id="cat" aria-label="Choose a category"><option value="candies">candies</option><option value="food">food</option></select></label> i fucking ate</div>
+  <div class="logo"><label class="pickcat"><span id="catLabel">food</span><span class="caret">&#9662;</span><select id="cat" aria-label="Choose a category"><option value="food">food</option><option value="candy">candy</option></select></label> i fucking ate</div>
   <div class="right"><button class="add" id="openAdd" aria-label="Add">+</button></div>
 </header>
 
@@ -154,7 +154,7 @@
   const svg = s => "data:image/svg+xml;utf8," + encodeURIComponent(s);
 
   const CATS = {
-    candies: {
+    candy: {
       main: "Bag", extra: "Pieces",
       placeholder: "Hi-Chew Premium grape\nhigh hopes for this one\ncrunchy 5/10\nteeth hurt 10/10\ngooey 7/10",
       empty: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380"><path d="M40 30 L260 30 L250 60 L265 340 Q150 360 35 340 L50 60 Z" fill="#e9dcc6" stroke="#cdbb9d" stroke-width="3"/><path d="M40 30 L260 30" stroke="#cdbb9d" stroke-width="10" stroke-dasharray="6 6"/></svg>')
@@ -169,10 +169,9 @@
   // ---- State ----
   let token = null; try { token = localStorage.getItem(TOKKEY); } catch (e) {}
   let isOwner = false;
-  let all = [], items = [], cat = "candies", index = 0, isSample = true, editing = null, arr = null;
+  let all = [], items = [], cat = "food", index = 0, isSample = true, editing = null, arr = null;
   const localSrc = {};                       // freshly uploaded images, shown until GitHub Pages catches up
   const src = p => localSrc[p] || p;
-  try { const s = localStorage.getItem(CATKEY); if (CATS[s]) cat = s; } catch (e) {}
 
   function toast(msg, ms = 4000) {
     const el = $("toast"); el.textContent = msg; el.style.display = "block";
@@ -263,7 +262,6 @@
   function setCat(c) {
     cat = c; $("cat").value = c; $("catLabel").textContent = c;
     document.title = c + " i fucking ate";
-    try { localStorage.setItem(CATKEY, c); } catch (e) {}
     index = 0; render(); go(0, false);
     if (document.body.classList.contains("showall")) openAll();
   }
@@ -501,7 +499,7 @@
   // ---- Start ----
   setCat(cat);
   loadData().then(data => {
-    all = (Array.isArray(data) ? data : []).map(c => ({ id: c.id, cat: c.cat || "candies", photo: c.photo || "", pieces: normPieces(c.pieces), notes: c.notes || "" }));
+    all = (Array.isArray(data) ? data : []).map(c => ({ id: c.id, cat: c.cat === "food" ? "food" : "candy", photo: c.photo || "", pieces: normPieces(c.pieces), notes: c.notes || "" }));
     document.body.classList.toggle("owner", isOwner);
     setCat(cat);
     maybeAskKey();
