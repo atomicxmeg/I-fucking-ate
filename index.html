@@ -288,36 +288,45 @@
       ${(c.pieces || []).map((p, j) => `<span class="pc" data-j="${j}" style="left:${p.x}%;top:${p.y}%;width:${p.s}%;--r:${p.r}deg"><img src="${esc(src(p.src))}" alt="" draggable="false" style="animation-delay:${(-j * 0.9).toFixed(1)}s"></span>`).join("")}
     </div>`;
   }
+  // Loop: with 2+ entries, render three copies and quietly hop back to the middle copy,
+  // so there's always something peeking in on both sides.
+  let copies = 1, pos = 0;
+  const count = () => isSample ? 1 : items.length;
+  const base = () => copies === 3 ? count() : 0;
   function render() {
     items = all.filter(c => c.cat === cat);
     isSample = !items.length;
     const list = isSample ? [{ id: "empty", photo: CATS[cat].empty, pieces: [], more: [], notes: isOwner ? "nothing here yet\ntap + up top to add some" : "nothing here yet" }] : items;
-    track.innerHTML = list.map((c, i) => {
+    copies = list.length >= 2 ? 3 : 1;
+    const one = list.map((c, i) => {
       const ds = dishesOf(c), f = Math.min(front[c.id] || 0, ds.length - 1);
-      const links = [`<button class="edit" data-i="${i}">edit</button>`];
-      if (cat === "candy" && c.pieces && c.pieces.length && ds.length === 1) links.push(`<button class="edit arrange" data-i="${i}">arrange</button>`);
+      const links = [`<button class="edit">edit</button>`];
+      if (cat === "candy" && c.pieces && c.pieces.length && ds.length === 1) links.push(`<button class="edit arrange">arrange</button>`);
       return `
-      <section class="slide">
+      <section class="slide" data-i="${i}">
         <div class="stage">${stageHTML(c)}</div>
         <div class="notes">${esc(ds[f].notes || ds[0].notes)}</div>
         ${c.place ? `<a class="place" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.place)}" target="_blank" rel="noopener">${PIN}${esc(c.place)}</a>` : ""}
         ${isSample || !isOwner ? "" : `<div class="links">${links.join("")}</div>`}
       </section>`;
     }).join("");
+    track.innerHTML = Array(copies).fill(one).join("");
     $("arrows").style.display = list.length > 1 ? "flex" : "none";
     mark();
   }
-  // Bring a dish of a meal to the front, sliding the rest around behind it.
-  function showDish(slide, c, k) {
-    const ds = dishesOf(c); front[c.id] = k;
-    slide.querySelectorAll(".dish").forEach(el => {
-      const j = +el.dataset.k, o = dishStyle(j, k, ds.length);
-      el.style.transform = o.transform; el.style.zIndex = o.zIndex; el.style.opacity = o.opacity;
-      el.classList.toggle("front", j === k);
+  // Bring a dish of a meal to the front, sliding the rest around behind it (in every copy).
+  function showDish(i, k) {
+    const c = items[i], ds = dishesOf(c); front[c.id] = k;
+    track.querySelectorAll(`.slide[data-i="${i}"]`).forEach(slide => {
+      slide.querySelectorAll(".dish").forEach(el => {
+        const j = +el.dataset.k, o = dishStyle(j, k, ds.length);
+        el.style.transform = o.transform; el.style.zIndex = o.zIndex; el.style.opacity = o.opacity;
+        el.classList.toggle("front", j === k);
+      });
+      const n = slide.querySelector(".notes");
+      n.style.opacity = 0;
+      setTimeout(() => { n.textContent = ds[k].notes || ds[0].notes; n.style.opacity = ""; }, 220);
     });
-    const n = slide.querySelector(".notes");
-    n.style.opacity = 0;
-    setTimeout(() => { n.textContent = ds[k].notes || ds[0].notes; n.style.opacity = ""; }, 220);
   }
 
   function setCat(c) {
@@ -329,11 +338,11 @@
   $("cat").addEventListener("change", e => setCat(e.target.value));
 
   function mark() {
-    const n = isSample ? 0 : items.length;
-    [...track.children].forEach((s, i) => s.classList.toggle("active", i === index));
+    [...track.children].forEach((s, j) => s.classList.toggle("active", j === pos));
     curve();
-    $("prev").disabled = index === 0;
-    $("next").disabled = index >= n - 1;
+    const loop = copies === 3;
+    $("prev").disabled = !loop && index === 0;
+    $("next").disabled = !loop && index >= count() - 1;
   }
   // Gentle arc: entries off to the side dip down, tilt outward, and shrink a little.
   function curve() {
@@ -347,37 +356,47 @@
     });
   }
   const slideW = () => { const s = track.querySelector(".slide"); return s ? s.offsetWidth : track.clientWidth; };
-  function go(i, smooth = true) {
-    const n = isSample ? 1 : items.length;
-    index = Math.max(0, Math.min(n - 1, i));
-    track.scrollTo({ left: index * slideW(), behavior: smooth ? "smooth" : "auto" });
+  const wrap = i => { const n = count(); return ((i % n) + n) % n; };
+  function scrollToPos(p, smooth) {
+    pos = p; index = wrap(p);
+    track.scrollTo({ left: p * slideW(), behavior: smooth ? "smooth" : "auto" });
     mark();
+  }
+  function go(i, smooth = true) {
+    i = copies === 3 ? wrap(i) : Math.max(0, Math.min(count() - 1, i));
+    scrollToPos(base() + i, smooth);
+  }
+  function step(d) { if (copies === 3) scrollToPos(pos + d, true); else go(index + d); }
+  // After a swipe settles, hop back into the middle copy without anyone noticing.
+  function settle() {
+    let p = Math.round(track.scrollLeft / slideW());
+    const n = count();
+    if (copies === 3 && (p < n || p >= 2 * n)) { p = n + wrap(p); track.scrollTo({ left: p * slideW(), behavior: "auto" }); }
+    pos = p; index = wrap(p); mark();
   }
   let raf, st;
   track.addEventListener("scroll", () => {
     cancelAnimationFrame(raf); raf = requestAnimationFrame(curve);
-    clearTimeout(st); st = setTimeout(() => { const i = Math.round(track.scrollLeft / slideW()); if (i !== index) { index = i; mark(); } }, 60);
+    clearTimeout(st); st = setTimeout(settle, 120);
   }, { passive: true });
   window.addEventListener("resize", () => go(index, false));
-  $("prev").onclick = () => go(index - 1);
-  $("next").onclick = () => go(index + 1);
+  $("prev").onclick = () => step(-1);
+  $("next").onclick = () => step(1);
   document.addEventListener("keydown", e => {
     if (arr || e.target.matches("input, textarea, select")) return;
-    if (e.key === "ArrowLeft") go(index - 1);
-    if (e.key === "ArrowRight") go(index + 1);
+    if (e.key === "ArrowLeft") step(-1);
+    if (e.key === "ArrowRight") step(1);
     if (e.key === "Escape") { $("sheet").classList.remove("open"); $("keySheet").classList.remove("open"); closeAll(); }
   });
 
   track.addEventListener("click", e => {
     const sl = e.target.closest(".slide");
     if (!sl) return;
-    const i = [...track.children].indexOf(sl);
-    if (!arr && !sl.classList.contains("active")) { go(i); return; }
+    const j = [...track.children].indexOf(sl), i = +sl.dataset.i;
+    if (!arr && j !== pos) { scrollToPos(j, true); return; }
     const dish = e.target.closest(".dish");
-    if (dish && !dish.classList.contains("front") && !isSample) { showDish(sl, items[i], +dish.dataset.k); return; }
-    const ar = e.target.closest(".arrange");
-    if (ar) { startArrange(i); return; }
-    if (e.target.closest(".adddish")) { openSheet(i, "dish"); return; }
+    if (dish && !dish.classList.contains("front") && !isSample) { showDish(i, +dish.dataset.k); return; }
+    if (e.target.closest(".arrange")) { startArrange(i); return; }
     if (e.target.closest(".edit")) openSheet(i, "edit");
   });
 
@@ -406,7 +425,7 @@
   }
   function startArrange(i) {
     go(i, false);
-    const slide = track.children[i]; if (!slide) return;
+    const slide = track.children[pos]; if (!slide) return;
     arr = { i, slide, sel: null };
     slide.classList.add("arranging"); document.body.classList.add("arranging");
     track.style.overflowX = "hidden";
