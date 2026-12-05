@@ -52,11 +52,13 @@
   .dish.front { cursor: default; pointer-events: none; }
   .dish img { display: block; width: 100%; height: 100%; object-fit: contain; animation: bob 4.5s ease-in-out infinite; pointer-events: none; }
 
-  .notes { width: 260px; max-width: 100%; text-wrap: pretty; text-align: center; font-size: 13px; line-height: 1.7; white-space: pre-line; transition: opacity .25s ease; }
-  .place { display: inline-flex; align-items: center; gap: 4px; margin-top: -8px; font-size: 10.5px; letter-spacing: .05em; color: var(--muted); text-decoration: none; transition: opacity .3s ease; max-width: 100%; }
+  .notes { width: 260px; max-width: 100%; text-wrap: pretty; text-align: center; font-size: 13px; line-height: 1.7; white-space: pre-line; }
+  .place { display: inline-flex; align-items: center; gap: 4px; margin-top: -8px; font-size: 10.5px; letter-spacing: .05em; color: var(--muted); text-decoration: none; max-width: 100%; }
   .place svg { width: 8px; height: 11px; flex: 0 0 auto; fill: var(--pin); }
-  .links { display: flex; gap: 2px; justify-content: center; flex-wrap: wrap; transition: opacity .3s ease; }
-  .slide:not(.active) .notes, .slide:not(.active) .links, .slide:not(.active) .place { opacity: 0; pointer-events: none; }
+  .links { display: flex; gap: 2px; justify-content: center; flex-wrap: wrap; }
+  /* Text fades with the swipe itself (driven by --vis from the scroll), not after it stops. */
+  .notes, .links, .place { opacity: var(--vis, 1); }
+  .slide:not(.active) .notes, .slide:not(.active) .links, .slide:not(.active) .place { pointer-events: none; }
   .edit { background: none; border: 0; padding: 6px 8px; font: inherit; font-size: 11px; letter-spacing: .12em; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 760px) {
     .slide { gap: 16px; }
@@ -337,8 +339,8 @@
         el.classList.toggle("front", j === k);
       });
       const n = slide.querySelector(".notes");
-      n.style.opacity = 0;
-      setTimeout(() => { n.textContent = ds[k].notes || ds[0].notes; n.style.opacity = ""; }, 220);
+      n.textContent = ds[k].notes || ds[0].notes;
+      if (n.animate) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "ease-out" });
     });
   }
 
@@ -366,6 +368,7 @@
       const st = s.firstElementChild;
       st.style.transform = `translateY(${(a * a * 28).toFixed(1)}px) rotate(${(d * 6).toFixed(2)}deg) scale(${(1 - k * 0.22).toFixed(3)})`;
       st.style.opacity = (1 - k * 0.5).toFixed(2);
+      s.style.setProperty("--vis", Math.max(0, 1 - a * 2.2).toFixed(2));
     });
   }
   const slideW = () => { const s = track.querySelector(".slide"); return s ? s.offsetWidth : track.clientWidth; };
