@@ -18,20 +18,28 @@
   ]
  },
  {
-  "id": "mxa1ukga",
-  "cat": "candy",
-  "photo": "images/mxa1ukga-bag-mxa1ukga.png",
-  "pieces": [],
-  "notes": "the candy of all candies",
-  "place": "",
-  "more": []
- },
- {
   "id": "mxa1uy1c",
   "cat": "candy",
   "photo": "images/mxa1uy1c-bag-mxa1uy1c.png",
   "pieces": [],
   "notes": "",
+  "place": "",
+  "more": []
+ },
+ {
+  "id": "mxag0prb",
+  "cat": "candy",
+  "photo": "images/mxag0prb-bag-mxag0prb.png",
+  "pieces": [
+   {
+    "src": "images/mxag0prb-piece1-mxag0prb.png",
+    "x": -6,
+    "y": 72,
+    "s": 24,
+    "r": -12
+   }
+  ],
+  "notes": "texture 10/10\ncolor 10/10\nfelt like I transformed into sailor moon",
   "place": "",
   "more": []
  }
