@@ -1,19 +1,5 @@
 [
  {
-  "id": "mxa1txsq",
-  "cat": "food",
-  "photo": "images/mxa1txsq-dish2-mxa1txsq.png",
-  "pieces": [],
-  "notes": "",
-  "place": "ichiran",
-  "more": [
-   {
-    "photo": "images/mxa1txsq-dish3-mxa1txsq.png",
-    "notes": ""
-   }
-  ]
- },
- {
   "id": "mxag0prb",
   "cat": "candy",
   "photo": "images/mxag0prb-bag-mxag0prb.png",
@@ -95,7 +81,7 @@
   "cat": "food",
   "photo": "images/mxaihzz9-dish-mxaihzz9.png",
   "pieces": [],
-  "notes": "meat and a garlic rice that all garlic rices should aspire to be \nalso we had a million eggs for dipping",
+  "notes": "meat and a garlic rice that all garlic rices should aspire to be \n& a million eggs for dipping.",
   "place": "Yakiniku Horumon Bondz",
   "more": [
    {
