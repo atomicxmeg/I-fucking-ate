@@ -33,13 +33,22 @@
   "pieces": [
    {
     "src": "images/mxag0prb-piece1-mxag0prb.png",
-    "x": -6,
-    "y": 72,
+    "x": -6.7,
+    "y": 58.6,
     "s": 24,
     "r": -12
    }
   ],
   "notes": "texture 10/10\ncolor 10/10\nfelt like I transformed into sailor moon",
+  "place": "",
+  "more": []
+ },
+ {
+  "id": "mxag1x7j",
+  "cat": "candy",
+  "photo": "images/mxag1x7j-bag-mxag1x7j.png",
+  "pieces": [],
+  "notes": "not resealable, ate it all in one go",
   "place": "",
   "more": []
  }
