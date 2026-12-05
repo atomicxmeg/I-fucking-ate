@@ -89,6 +89,8 @@
   .pick .thumbs { display: flex; gap: 4px; }
   .pick .thumbs img { max-height: 36px; }
   textarea { font: inherit; font-size: 16px; line-height: 1.6; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--cream); color: var(--ink); width: 100%; min-height: 170px; resize: vertical; }
+  .placeRow { display: grid; gap: 6px; }
+  .placeRow[hidden] { display: none; }
   .linkish { justify-self: end; background: none; border: 0; padding: 0 2px; font: inherit; font-size: 12px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .btns { display: flex; gap: 8px; justify-content: space-between; }
   .btns span { display: flex; gap: 8px; margin-left: auto; }
@@ -124,7 +126,10 @@
     </div>
     <button type="button" class="linkish" id="clearPieces" hidden>remove all pieces</button>
     <textarea id="fNotes"></textarea>
-    <input id="fPlace" type="text" autocomplete="off" placeholder="where (optional), like Ichiran Shibuya" hidden>
+    <div id="placeRow" class="placeRow" hidden>
+      <input id="fPlace" type="text" autocomplete="off" placeholder="where (optional), like Ichiran Shibuya">
+      <button type="button" class="linkish" id="hereBtn">use where I am</button>
+    </div>
     <div class="btns">
       <button type="button" class="btn ghost" id="deleteCur" hidden>Delete</button>
       <span>
@@ -404,12 +409,32 @@
     $("mainName").textContent = CATS[cat].main; $("extraName").textContent = CATS[cat].extra;
     $("fNotes").placeholder = CATS[cat].placeholder;
     $("fNotes").value = c ? c.notes : "";
-    $("fPlace").value = c ? (c.place || "") : ""; $("fPlace").hidden = cat !== "food";
+    $("fPlace").value = c ? (c.place || "") : ""; $("placeRow").hidden = cat !== "food";
     setBagPreview(c ? src(c.photo) : ""); setPiecesPreview(c ? c.pieces.map(p => src(p.src)) : []);
     $("deleteCur").hidden = !c;
     clearPiecesFlag = false; $("clearPieces").hidden = !(c && c.pieces.length);
     sheet.classList.add("open");
   }
+  // Fill the place from the phone's location, named via OpenStreetMap.
+  $("hereBtn").onclick = () => {
+    const btn = $("hereBtn");
+    if (!navigator.geolocation) { toast("Location isn't available here."); return; }
+    btn.textContent = "finding you…";
+    navigator.geolocation.getCurrentPosition(async pos => {
+      const { latitude: lat, longitude: lon } = pos.coords;
+      let name = "";
+      try {
+        const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=en&lat=${lat}&lon=${lon}`);
+        const j = await r.json(), a = j.address || {};
+        const area = a.suburb || a.neighbourhood || a.quarter || a.city_district || a.town || a.city || a.village || "";
+        const spot = j.name || [a.house_number, a.road].filter(Boolean).join(" ");
+        name = [spot, area].filter(Boolean).join(", ");
+      } catch (e) {}
+      $("fPlace").value = name || `${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+      btn.textContent = "use where I am";
+    }, () => { toast("Couldn't get your location. Check that Safari is allowed to use it."); btn.textContent = "use where I am"; },
+    { enableHighAccuracy: true, timeout: 12000 });
+  };
   $("openAdd").onclick = () => openSheet(null);
   $("cancel").onclick = () => sheet.classList.remove("open");
   sheet.addEventListener("click", e => { if (e.target === sheet) sheet.classList.remove("open"); });
