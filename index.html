@@ -244,7 +244,8 @@
     const data = JSON.stringify(all, null, 1);
     toast("Saving…", 60000);
     chain = chain
-      .then(() => commit(message, [...files, { path: "data.json", base64: b64FromText(data) }]))
+      .then(() => commit(message, [...files, { path: "data.json", base64: b64FromText(data) }])
+        .catch(() => new Promise(r => setTimeout(r, 1500)).then(() => commit(message, [...files, { path: "data.json", base64: b64FromText(data) }]))))
       .then(() => toast("Saved. Live for everyone in about a minute."))
       .catch(e => toast("Didn't save to GitHub (" + e.message + "). Try again."));
   }
