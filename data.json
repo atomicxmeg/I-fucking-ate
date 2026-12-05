@@ -16,5 +16,32 @@
     "notes": ""
    }
   ]
+ },
+ {
+  "id": "mxa1ukga",
+  "cat": "candy",
+  "photo": "images/mxa1ukga-bag-mxa1ukga.png",
+  "pieces": [],
+  "notes": "the candy of all candies",
+  "place": "",
+  "more": []
+ },
+ {
+  "id": "mxa1uy1c",
+  "cat": "candy",
+  "photo": "images/mxa1uy1c-bag-mxa1uy1c.png",
+  "pieces": [],
+  "notes": "",
+  "place": "",
+  "more": []
+ },
+ {
+  "id": "mxa1vnbz",
+  "cat": "food",
+  "photo": "images/mxa1vnbz-dish-mxa1vnbz.png",
+  "pieces": [],
+  "notes": "",
+  "place": "",
+  "more": []
  }
 ]
