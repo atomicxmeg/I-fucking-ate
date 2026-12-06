@@ -132,5 +132,22 @@
     "notes": ""
    }
   ]
+ },
+ {
+  "id": "mxbcc0ep",
+  "cat": "candy",
+  "photo": "images/mxbcc0ep-bag-mxbcc0ep.png",
+  "pieces": [
+   {
+    "src": "images/mxbcc0ep-piece1-mxbcc0ep.png",
+    "x": -6,
+    "y": 72,
+    "s": 24,
+    "r": -12
+   }
+  ],
+  "notes": "I got it because of the squirrels\nreminded me of syd\n2/10 too chalky",
+  "place": "",
+  "more": []
  }
 ]
