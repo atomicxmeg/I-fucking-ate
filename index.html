@@ -259,10 +259,10 @@
     chain = chain.then(async () => {
       const batch = pending.slice(), data = JSON.stringify(all, null, 1);
       const run = () => commit(message, [...batch, { path: "data.json", base64: b64FromText(data) }]);
-      try { await run(); } catch (e) { await new Promise(r => setTimeout(r, 1500)); await run(); }
+      for (let i = 0; ; i++) { try { await run(); break; } catch (e) { if (i >= 3) throw e; toast("Retrying save…", 60000); await new Promise(r => setTimeout(r, 2000 * (i + 1))); } }
       pending = pending.filter(p => !batch.includes(p));
       toast("Saved. Live for everyone in about a minute.");
-    }).catch(e => toast("Didn't save to GitHub (" + e.message + "). It'll try again with your next change."));
+    }).catch(e => toast("Didn't save to GitHub (" + e.message + "). It'll try again with your next change.", 15000));
   }
   const imgFile = p => p && p.startsWith("images/");
   const delFiles = paths => paths.filter(imgFile).map(path => ({ path, del: true }));
