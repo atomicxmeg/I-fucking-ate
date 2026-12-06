@@ -191,8 +191,8 @@
   "cat": "food",
   "photo": "images/mxbt3kzy-dish-mxbt3kzy.png",
   "pieces": [],
-  "notes": "",
-  "place": "",
+  "notes": "if you don’t come here while on a visit what are you even doing with your life",
+  "place": "hikiniku to come (shibuya)",
   "more": [
    {
     "photo": "images/mxbt3kzy-dish2-mxbt3kzy.png",
@@ -200,10 +200,6 @@
    },
    {
     "photo": "images/mxbt3kzy-dish3-mxbt3kzy.png",
-    "notes": ""
-   },
-   {
-    "photo": "images/mxbt3kzy-dish4-mxbt3kzy.png",
     "notes": ""
    }
   ]
