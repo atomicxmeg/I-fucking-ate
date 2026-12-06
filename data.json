@@ -112,11 +112,23 @@
   "cat": "food",
   "photo": "images/mxbbn750-dish-mxbbn750.png",
   "pieces": [],
-  "notes": "",
-  "place": "",
+  "notes": "ikura and uni on everything, fatty tuna, egg, I would die for this place",
+  "place": "ieyasu sushi",
   "more": [
    {
     "photo": "images/mxbbn750-dish2-mxbbn750.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxbbn750-dish2-mxbbpchx.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxbbn750-dish3-mxbbpchx.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxbbn750-dish4-mxbbpchx.png",
     "notes": ""
    }
   ]
