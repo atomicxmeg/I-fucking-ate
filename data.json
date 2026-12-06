@@ -94,7 +94,7 @@
    },
    {
     "photo": "images/mxaihzz9-dish2-mxaiq4lw.png",
-    "notes": ""
+    "notes": "buttery shrooms"
    }
   ]
  },
@@ -140,13 +140,22 @@
   "pieces": [
    {
     "src": "images/mxbcc0ep-piece1-mxbcc0ep.png",
-    "x": -6,
-    "y": 72,
+    "x": 25.2,
+    "y": 0.7,
     "s": 24,
     "r": -12
    }
   ],
-  "notes": "I got it because of the squirrels\nreminded me of syd\n2/10 too chalky",
+  "notes": "I got it because of the chipmunks\nreminded me of syd\n2/10 too chalky",
+  "place": "",
+  "more": []
+ },
+ {
+  "id": "mxbcck4w",
+  "cat": "candy",
+  "photo": "images/mxbcck4w-bag-mxbcck4w.png",
+  "pieces": [],
+  "notes": "this brand don’t miss",
   "place": "",
   "more": []
  }
