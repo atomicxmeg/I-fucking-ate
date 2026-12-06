@@ -195,7 +195,7 @@
   // ---- State ----
   let token = null; try { token = localStorage.getItem(TOKKEY); } catch (e) {}
   let isOwner = false;
-  let all = [], items = [], cat = "food", index = 0, isSample = true, editing = null, arr = null;
+  let all = [], items = [], cat = /^#candy/.test(location.hash) ? "candy" : "food", index = 0, isSample = true, editing = null, arr = null;
   const front = {};                          // which dish of a meal is in front, by entry id
   const localSrc = {};                       // freshly uploaded images, shown until GitHub Pages catches up
   const src = p => localSrc[p] || p;
@@ -350,6 +350,7 @@
     cat = c; $("cat").value = c; $("catLabel").textContent = c;
     document.body.classList.toggle("cat-food", c === "food");
     document.title = c + " i fucking ate";
+    if (["", "#candy", "#food"].includes(location.hash)) { try { history.replaceState(null, "", location.pathname + (c === "candy" ? "#candy" : "")); } catch (e) {} }
     index = 0; render(); go(0, false);
     if (document.body.classList.contains("showall")) openAll();
   }
