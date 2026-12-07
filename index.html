@@ -284,12 +284,15 @@
   const track = $("track");
   const PIN = '<svg viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0C3.6 0 0 3.5 0 7.9 0 13.6 8 22 8 22s8-8.4 8-14.1C16 3.5 12.4 0 8 0zm0 10.8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>';
   const SLOTS = [[-38, -32], [38, -32], [-42, 30], [42, 30]];
+  // More than 4 dishes: three sit in a row across the back, the rest tuck into the lower corners.
+  const SLOTS5 = [[-44, -34], [0, -42], [44, -34], [-42, 32], [42, 32]];
   function dishStyle(k, f, n) {
     const r = (k - f + n) % n;
     if (r === 0) return { transform: "translate(-50%, -50%) scale(1)", zIndex: 5, opacity: 1 };
-    // Dishes 6+ take an outer ring a little further out and further back, so nothing lands exactly on top of another.
-    const [x, y] = SLOTS[(r - 1) % SLOTS.length], ring = Math.floor((r - 1) / SLOTS.length);
-    const spread = 1 + ring * 0.28, sc = ring ? 0.3 : 0.36;
+    // Further dishes take an outer ring a little further out and further back, so nothing lands exactly on top of another.
+    const sl = n > 4 ? SLOTS5 : SLOTS;
+    const [x, y] = sl[(r - 1) % sl.length], ring = Math.floor((r - 1) / sl.length);
+    const spread = 1 + ring * 0.28, sc = ring ? 0.3 : (n > 4 && (r - 1) % sl.length === 1 ? 0.34 : 0.36);
     return { transform: `translate(calc(-50% + ${(x * spread).toFixed(1)}%), calc(-50% + ${(y * spread).toFixed(1)}%)) scale(${sc})`, zIndex: 2 - Math.min(ring, 1), opacity: 1 };
   }
   const styleStr = o => `transform:${o.transform};z-index:${o.zIndex};opacity:${o.opacity}`;
