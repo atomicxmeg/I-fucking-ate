@@ -284,15 +284,23 @@
   const track = $("track");
   const PIN = '<svg viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0C3.6 0 0 3.5 0 7.9 0 13.6 8 22 8 22s8-8.4 8-14.1C16 3.5 12.4 0 8 0zm0 10.8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>';
   const SLOTS = [[-38, -32], [38, -32], [-42, 30], [42, 30]];
-  // More than 4 dishes: three sit in a row across the back, the rest tuck into the lower corners.
-  const SLOTS5 = [[-44, -34], [0, -42], [44, -34], [-42, 32], [42, 32]];
+  // More than 4 dishes: the back dishes line up across the top (3 or 4 abreast); any left over tuck into the lower corners.
+  const ROW3 = [[-40, -38], [0, -45], [40, -38]];
+  const ROW4 = [[-45, -36], [-15, -44], [15, -44], [45, -36]];
+  const LOW = [[-42, 32], [42, 32]];
+  function backSlots(b) {   // b = number of dishes behind the front one
+    const top = b === 5 ? ROW3 : ROW4;
+    return { slots: top.concat(LOW), sc: top === ROW4 ? 0.3 : 0.34 };
+  }
   function dishStyle(k, f, n) {
     const r = (k - f + n) % n;
     if (r === 0) return { transform: "translate(-50%, -50%) scale(1)", zIndex: 5, opacity: 1 };
     // Further dishes take an outer ring a little further out and further back, so nothing lands exactly on top of another.
-    const sl = n > 4 ? SLOTS5 : SLOTS;
+    let sl, base = 0.36;
+    if (n > 4) { const bs = backSlots(n - 1); sl = bs.slots.slice(0, n - 1 === 4 ? 4 : bs.slots.length); base = bs.sc; if (n - 1 === 5) sl = ROW3.concat(LOW); }
+    else sl = SLOTS;
     const [x, y] = sl[(r - 1) % sl.length], ring = Math.floor((r - 1) / sl.length);
-    const spread = 1 + ring * 0.28, sc = ring ? 0.3 : (n > 4 && (r - 1) % sl.length === 1 ? 0.34 : 0.36);
+    const spread = 1 + ring * 0.28, sc = ring ? base - 0.06 : (n > 4 && (r - 1) < (n - 1 === 5 ? 3 : 4) ? base : 0.36);
     return { transform: `translate(calc(-50% + ${(x * spread).toFixed(1)}%), calc(-50% + ${(y * spread).toFixed(1)}%)) scale(${sc})`, zIndex: 2 - Math.min(ring, 1), opacity: 1 };
   }
   const styleStr = o => `transform:${o.transform};z-index:${o.zIndex};opacity:${o.opacity}`;
