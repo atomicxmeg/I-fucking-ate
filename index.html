@@ -72,7 +72,7 @@
   .arrows { position: fixed; bottom: 22px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; z-index: 5; pointer-events: none; }
   .arrows button { pointer-events: auto; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; font-size: 16px; }
   .arrows button:disabled { opacity: .3; cursor: default; }
-  .toast { position: fixed; left: 50%; top: 76px; transform: translateX(-50%); background: var(--ink); color: var(--cream); font-size: 13px; padding: 10px 16px; border-radius: 999px; z-index: 20; display: none; max-width: 90vw; text-align: center; }
+  .toast { cursor: pointer; position: fixed; left: 50%; top: 76px; transform: translateX(-50%); background: var(--ink); color: var(--cream); font-size: 13px; padding: 10px 16px; border-radius: 999px; z-index: 20; display: none; max-width: 90vw; text-align: center; }
   .tools { position: fixed; bottom: 22px; left: 0; right: 0; display: none; justify-content: center; gap: 8px; z-index: 6; flex-wrap: wrap; padding: 0 12px; }
   .tools button { font: inherit; font-size: 13px; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
   .tools .done { background: var(--ink); color: var(--cream); border-color: var(--ink); }
@@ -223,10 +223,16 @@
   }
   const textFromB64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), c => c.charCodeAt(0)));
   async function gh(path, opts = {}) {
-    const r = await fetch("https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + path, {
-      ...opts,
-      headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token, ...(opts.body ? { "Content-Type": "application/json" } : {}) }
-    });
+    // A request that hangs (weak signal, phone asleep) is cut off after a while so it can be retried instead of freezing.
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), opts.body && opts.body.length > 200000 ? 120000 : 40000);
+    let r;
+    try {
+      r = await fetch("https://api.github.com/repos/" + GH_OWNER + "/" + GH_REPO + path, {
+        ...opts, signal: ctl.signal,
+        headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + token, ...(opts.body ? { "Content-Type": "application/json" } : {}) }
+      });
+    } catch (e) { throw new Error(ctl.signal.aborted ? "connection too slow" : "no connection"); }
+    finally { clearTimeout(timer); }
     if (!r.ok) throw new Error(r.status === 401 ? "key not accepted" : "GitHub said " + r.status);
     return r.status === 204 ? null : r.json();
   }
@@ -246,23 +252,49 @@
     const c = await gh("/git/commits", { method: "POST", body: JSON.stringify({ message, tree: t.sha, parents: [ref.object.sha] }) });
     await gh("/git/refs/heads/" + GH_BRANCH, { method: "PATCH", body: JSON.stringify({ sha: c.sha }) });
   }
-  // Photos that haven't reached GitHub yet stay queued here and ride along with the next save,
-  // so a failed save never leaves an entry pointing at a photo that isn't there.
-  let chain = Promise.resolve(), pending = [];
+  // Anything not yet on GitHub (the entries plus their photos) is also kept on this phone, so closing the tab,
+  // a dropped signal or a phone that falls asleep mid-save can't lose it. It finishes next time the site is open.
+  const idb = (mode, fn) => new Promise((res, rej) => {
+    const o = indexedDB.open("ifa", 1);
+    o.onupgradeneeded = () => o.result.createObjectStore("kv");
+    o.onerror = () => rej(o.error);
+    o.onsuccess = () => { const q = fn(o.result.transaction("kv", mode).objectStore("kv")); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); };
+  });
+  const keep = () => idb("readwrite", st => st.put({ all, pending, message: lastMsg }, "unsent")).catch(() => {});
+  const unkeep = () => idb("readwrite", st => st.delete("unsent")).catch(() => {});
+  let chain = Promise.resolve(), pending = [], dirty = false, ver = 0, lastMsg = "Update";
   function persist(message, files = []) {
     if (!isOwner) return;
     for (const f of files) {
       if (f.del && pending.some(p => p.path === f.path && !p.del)) { pending = pending.filter(p => p.path !== f.path); continue; }
       pending = pending.filter(p => p.path !== f.path); pending.push(f);
     }
+    lastMsg = message; dirty = true; ver++;
+    keep(); flush();
+  }
+  function flush() {
+    if (!isOwner || !dirty) return;
     toast("Saving…", 60000);
     chain = chain.then(async () => {
-      const batch = pending.slice(), data = JSON.stringify(all, null, 1);
-      const run = () => commit(message, [...batch, { path: "data.json", base64: b64FromText(data) }]);
+      if (!dirty) return;
+      const v = ver, batch = pending.slice(), data = JSON.stringify(all, null, 1);
+      const run = () => commit(lastMsg, [...batch, { path: "data.json", base64: b64FromText(data) }]);
       for (let i = 0; ; i++) { try { await run(); break; } catch (e) { if (i >= 3) throw e; toast("Retrying save…", 60000); await new Promise(r => setTimeout(r, 2000 * (i + 1))); } }
       pending = pending.filter(p => !batch.includes(p));
+      if (v === ver) { dirty = false; unkeep(); } else keep();
       toast("Saved. Live for everyone in about a minute.");
-    }).catch(e => toast("Didn't save to GitHub (" + e.message + "). It'll try again with your next change.", 15000));
+    }).catch(e => toast("Not saved yet (" + e.message + "). Safe on your phone. Tap here to retry.", 600000));
+  }
+  $("toast").addEventListener("click", () => { if (dirty) flush(); });
+  // Try again whenever the signal comes back or you return to the page.
+  window.addEventListener("online", flush);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) flush(); });
+  window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+  async function restoreUnsent() {
+    let u; try { u = await idb("readonly", st => st.get("unsent")); } catch (e) {}
+    if (!u || !Array.isArray(u.all)) return;
+    all = u.all; pending = u.pending || []; lastMsg = u.message || "Update"; dirty = true; ver++;
+    setCat(cat); toast("Finishing a save that didn't go through…", 8000); flush();
   }
   const imgFile = p => p && p.startsWith("images/");
   const delFiles = paths => paths.filter(imgFile).map(path => ({ path, del: true }));
@@ -681,6 +713,7 @@
     document.body.classList.toggle("owner", isOwner);
     setCat(cat);
     maybeAskKey();
+    if (isOwner) restoreUnsent();
   });
 </script>
 </body>
