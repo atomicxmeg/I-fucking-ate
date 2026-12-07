@@ -262,7 +262,7 @@
   "cat": "food",
   "photo": "images/mxd5bzra-dish-mxd5bzra.png",
   "pieces": [],
-  "notes": "tonkatsu-ni 8/10 & supporting cast of:\nfried eggplant 6/10\ngyoza 9/10\nwarabi mochi 7/10\nyuzu shio ramen 6/10\negg 10/10",
+  "notes": "tonkatsu-ni 8/10 & supporting cast of:\nfried eggplant 6/10\ngyoza 9/10\nwarabi mochi 7/10\nyuzu shio ramen 6/10\negg 10/10\nteeny tiny little pitcher 100/10",
   "place": "afuri",
   "more": [
    {
@@ -283,6 +283,10 @@
    },
    {
     "photo": "images/mxd5bzra-dish6-mxd5bzra.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxd5bzra-dish2-mxd5druf.png",
     "notes": ""
    }
   ]
