@@ -256,5 +256,35 @@
   "notes": "never pass up on mini donuts unless you hate yourself",
   "place": "dohyo donuts",
   "more": []
+ },
+ {
+  "id": "mxd5bzra",
+  "cat": "food",
+  "photo": "images/mxd5bzra-dish-mxd5bzra.png",
+  "pieces": [],
+  "notes": "tonkatsu-ni 8/10 & supporting cast of:\nfried eggplant 6/10\ngyoza 9/10\nwarabi mochi 7/10\nyuzu shio ramen 6/10\negg 10/10",
+  "place": "afuri",
+  "more": [
+   {
+    "photo": "images/mxd5bzra-dish2-mxd5bzra.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxd5bzra-dish3-mxd5bzra.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxd5bzra-dish4-mxd5bzra.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxd5bzra-dish5-mxd5bzra.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxd5bzra-dish6-mxd5bzra.png",
+    "notes": ""
+   }
+  ]
  }
 ]
