@@ -307,20 +307,37 @@
   "pieces": [
    {
     "src": "images/mxd5wagz-piece1-mxd5wagz.png",
-    "x": -6,
-    "y": 72,
+    "x": -1.7,
+    "y": 75.4,
     "s": 24,
     "r": -12
    },
    {
     "src": "images/mxd5wagz-piece2-mxd5wagz.png",
-    "x": 98,
-    "y": 22,
+    "x": 98.2,
+    "y": 25.6,
     "s": 24,
     "r": 14
    }
   ],
   "notes": "two flavors, one bag & a pair of capybaras!!! this creator is headed places",
+  "place": "",
+  "more": []
+ },
+ {
+  "id": "mxd5x6f1",
+  "cat": "candy",
+  "photo": "images/mxd5x6f1-bag-mxd5x6f1.png",
+  "pieces": [
+   {
+    "src": "images/mxd5x6f1-piece1-mxd5x6f1.png",
+    "x": -6,
+    "y": 72,
+    "s": 24,
+    "r": -12
+   }
+  ],
+  "notes": "i ate half in secret because I didn’t want to share this one",
   "place": "",
   "more": []
  }
