@@ -323,5 +323,22 @@
   "notes": "two flavors, one bag, and a pair of capybaras!!! this candy needs a promotion",
   "place": "",
   "more": []
+ },
+ {
+  "id": "mxd640x8",
+  "cat": "candy",
+  "photo": "images/mxd640x8-bag-mxd640x8.png",
+  "pieces": [
+   {
+    "src": "images/mxd640x8-piece1-mxd640x8.png",
+    "x": 98.4,
+    "y": 59.3,
+    "s": 24,
+    "r": 153
+   }
+  ],
+  "notes": "i didn’t want to share this one 😔",
+  "place": "",
+  "more": []
  }
 ]
