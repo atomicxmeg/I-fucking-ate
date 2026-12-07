@@ -203,5 +203,22 @@
     "notes": ""
    }
   ]
+ },
+ {
+  "id": "mxci69am",
+  "cat": "candy",
+  "photo": "images/mxci69am-bag-mxci69am.png",
+  "pieces": [
+   {
+    "src": "images/mxci69am-piece1-mxci69am.png",
+    "x": -6,
+    "y": 72,
+    "s": 24,
+    "r": -12
+   }
+  ],
+  "notes": "excitement over this discovery is UNMATCHED by anything else",
+  "place": "",
+  "more": []
  }
 ]
