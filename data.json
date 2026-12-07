@@ -299,5 +299,29 @@
   "notes": "blueb!!!",
   "place": "",
   "more": []
+ },
+ {
+  "id": "mxd5wagz",
+  "cat": "candy",
+  "photo": "images/mxd5wagz-bag-mxd5wagz.png",
+  "pieces": [
+   {
+    "src": "images/mxd5wagz-piece1-mxd5wagz.png",
+    "x": -6,
+    "y": 72,
+    "s": 24,
+    "r": -12
+   },
+   {
+    "src": "images/mxd5wagz-piece2-mxd5wagz.png",
+    "x": 98,
+    "y": 22,
+    "s": 24,
+    "r": 14
+   }
+  ],
+  "notes": "two flavors, one bag & a pair of capybaras!!! this creator is headed places",
+  "place": "",
+  "more": []
  }
 ]
