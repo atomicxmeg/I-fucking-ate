@@ -292,52 +292,11 @@
   ]
  },
  {
-  "id": "mxd5tovc",
+  "id": "mxd60p0x",
   "cat": "candy",
-  "photo": "images/mxd5tovc-bag-mxd5tovc.png",
+  "photo": "images/mxd60p0x-bag-mxd60p0x.png",
   "pieces": [],
   "notes": "blueb!!!",
-  "place": "",
-  "more": []
- },
- {
-  "id": "mxd5wagz",
-  "cat": "candy",
-  "photo": "images/mxd5wagz-bag-mxd5wagz.png",
-  "pieces": [
-   {
-    "src": "images/mxd5wagz-piece1-mxd5wagz.png",
-    "x": -1.7,
-    "y": 75.4,
-    "s": 24,
-    "r": -12
-   },
-   {
-    "src": "images/mxd5wagz-piece2-mxd5wagz.png",
-    "x": 98.2,
-    "y": 25.6,
-    "s": 24,
-    "r": 14
-   }
-  ],
-  "notes": "two flavors, one bag & a pair of capybaras!!! this creator is headed places",
-  "place": "",
-  "more": []
- },
- {
-  "id": "mxd5x6f1",
-  "cat": "candy",
-  "photo": "images/mxd5x6f1-bag-mxd5x6f1.png",
-  "pieces": [
-   {
-    "src": "images/mxd5x6f1-piece1-mxd5y2eh.png",
-    "x": 89.4,
-    "y": 44.6,
-    "s": 24,
-    "r": 138
-   }
-  ],
-  "notes": "i ate half in secret because I didn’t want to share this one",
   "place": "",
   "more": []
  }
