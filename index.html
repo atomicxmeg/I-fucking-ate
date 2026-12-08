@@ -30,7 +30,7 @@
   .track { --w: min(62vw, 480px); position: fixed; inset: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .track::-webkit-scrollbar { display: none; }
   .track::before, .track::after { content: ""; flex: 0 0 calc((100vw - var(--w)) / 2); }
-  .slide { flex: 0 0 var(--w); min-width: 0; height: 100%; height: 100dvh; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 20px; padding: 96px 6px 84px; overflow: visible; }
+  .slide { flex: 0 0 var(--w); min-width: 0; height: 100%; height: 100dvh; scroll-snap-align: center; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 20px; padding: 112px 6px 68px; overflow: visible; }
   .stage { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; transform-origin: 50% 100%; will-change: transform; }
   .float { animation: bob 4.5s ease-in-out infinite; }
   .float img { display: block; max-height: 48vh; max-width: min(66vw, 380px); object-fit: contain; }
@@ -50,7 +50,7 @@
 
   /* Meals: one dish in front, the rest smaller behind it */
   .meal, .art { transition: transform .35s cubic-bezier(.3,.7,.2,1); }
-  .meal.zoom, .art.zoom { transform: scale(1.1); }
+  .meal.zoom, .art.zoom { transform: scale(1.15); }
   .meal { position: relative; width: min(66vw, 380px); height: 48vh; }
   .dish { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; transition: transform .65s cubic-bezier(.3,.7,.2,1), opacity .65s ease; cursor: pointer; }
   .dish.front { cursor: default; pointer-events: none; }
@@ -461,7 +461,7 @@
     if (!arr && j !== pos) { scrollToPos(j, true); return; }
     const dish = e.target.closest(".dish");
     if (dish && !dish.classList.contains("front") && !isSample) { showDish(i, +dish.dataset.k); return; }
-    // Food: tap the photo to make it 10% bigger, tap again to shrink back.
+    // Food: tap the photo to make it 15% bigger, tap again to shrink back.
     const stageEl = cat === "food" && !isSample && (e.target.closest(".meal") || e.target.closest(".art"));
     if (stageEl) { stageEl.classList.toggle("zoom"); return; }
     if (e.target.closest(".arrange")) { startArrange(i); return; }
