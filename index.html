@@ -402,7 +402,7 @@
   $("cat").addEventListener("change", e => setCat(e.target.value));
 
   function mark() {
-    [...track.children].forEach((s, j) => s.classList.toggle("active", j === pos));
+    [...track.children].forEach((s, j) => { s.classList.toggle("active", j === pos); if (j !== pos) s.querySelectorAll(".zoom").forEach(z => z.classList.remove("zoom")); });
     curve();
     const loop = copies === 3;
     $("prev").disabled = !loop && index === 0;
