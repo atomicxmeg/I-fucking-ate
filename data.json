@@ -354,5 +354,27 @@
     "notes": ""
    }
   ]
+ },
+ {
+  "id": "mxihh6fo",
+  "cat": "food",
+  "photo": "images/mxihh6fo-dish-mxihh6fo.png",
+  "pieces": [],
+  "notes": "i want this little grill",
+  "place": "wagyu jingisukan",
+  "more": [
+   {
+    "photo": "images/mxihh6fo-dish2-mxihh6fo.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxihh6fo-dish3-mxihh6fo.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxihh6fo-dish4-mxihh6fo.png",
+    "notes": ""
+   }
+  ]
  }
 ]
