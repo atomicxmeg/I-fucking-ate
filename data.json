@@ -542,7 +542,16 @@
   "cat": "candy",
   "photo": "images/mxngw2ug-bag-mxngw2ug.png",
   "pieces": [],
-  "notes": "grape flavored math",
+  "notes": "grape flavored math\nnot as good as strawberry tho",
+  "place": "",
+  "more": []
+ },
+ {
+  "id": "mxngybnj",
+  "cat": "candy",
+  "photo": "images/mxngybnj-bag-mxngybnj.png",
+  "pieces": [],
+  "notes": "crunchy shell, gummy innards\ntexture 8/10",
   "place": "",
   "more": []
  }
