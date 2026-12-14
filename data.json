@@ -504,13 +504,17 @@
  {
   "id": "mxn1xruj",
   "cat": "food",
-  "photo": "images/mxn1xruj-dish-mxn1xruj.png",
+  "photo": "images/mxn1xruj-dish-mxnc3squ.png",
   "pieces": [],
   "notes": "sweet sweet crab",
   "place": "uomasa",
   "more": [
    {
     "photo": "images/mxn1xruj-dish2-mxn1xruj.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxn1xruj-dish2-mxnc3squ.png",
     "notes": ""
    }
   ]
