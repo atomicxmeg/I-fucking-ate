@@ -803,5 +803,22 @@
   "notes": "slightly sweeter than the other orange one, super yum",
   "place": "",
   "more": []
+ },
+ {
+  "id": "mxugpbfq",
+  "cat": "candy",
+  "photo": "images/mxugpbfq-bag-mxugpbfq.png",
+  "pieces": [
+   {
+    "src": "images/mxugpbfq-piece1-mxugpbfq.png",
+    "x": -6,
+    "y": 72,
+    "s": 24,
+    "r": -12
+   }
+  ],
+  "notes": "caramels are so fun",
+  "place": "",
+  "more": []
  }
 ]
