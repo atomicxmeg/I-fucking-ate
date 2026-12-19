@@ -616,7 +616,7 @@
   "cat": "food",
   "photo": "images/mxuevpyo-dish-mxuevpyo.png",
   "pieces": [],
-  "notes": "matcha instead of red bean inside \nhave had better but still dope",
+  "notes": "matcha inside, have had better but still dope",
   "place": "asakusa",
   "more": []
  },
@@ -630,11 +630,11 @@
   "more": [
    {
     "photo": "images/mxuf0qa0-dish2-mxuf0qa0.png",
-    "notes": ""
+    "notes": "mentaiko mayo fries"
    },
    {
     "photo": "images/mxuf0qa0-dish3-mxuf0qa0.png",
-    "notes": ""
+    "notes": "wagyu potato croquette"
    }
   ]
  },
