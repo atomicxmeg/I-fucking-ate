@@ -874,5 +874,19 @@
   "notes": "another 10/10 strawberry",
   "place": "",
   "more": []
+ },
+ {
+  "id": "mxuhtumq",
+  "cat": "food",
+  "photo": "images/mxuhtumq-dish-mxuhtumq.png",
+  "pieces": [],
+  "notes": "alllllll the wagyu",
+  "place": "nikuya yokocho udagawacho",
+  "more": [
+   {
+    "photo": "images/mxuhtumq-dish2-mxuhtumq.png",
+    "notes": ""
+   }
+  ]
  }
 ]
