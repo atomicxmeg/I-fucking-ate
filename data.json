@@ -767,5 +767,23 @@
     "notes": "pufferfish, quite bouncy"
    }
   ]
+ },
+ {
+  "id": "mxug9wbd",
+  "cat": "food",
+  "photo": "images/mxug9wbd-dish-mxug9wbd.png",
+  "pieces": [],
+  "notes": "mid katsu don & takoyaki",
+  "place": "akasaka",
+  "more": [
+   {
+    "photo": "images/mxug9wbd-dish2-mxug9wbd.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxug9wbd-dish3-mxug9wbd.png",
+    "notes": ""
+   }
+  ]
  }
 ]
