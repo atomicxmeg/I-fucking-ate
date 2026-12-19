@@ -722,5 +722,19 @@
   "notes": "AHHHHH",
   "place": "",
   "more": []
+ },
+ {
+  "id": "mxufnufl",
+  "cat": "food",
+  "photo": "images/mxufnufl-dish-mxufnufl.png",
+  "pieces": [],
+  "notes": "yah p good",
+  "place": "gyukatsu motomura",
+  "more": [
+   {
+    "photo": "images/mxufnufl-dish2-mxufnufl.png",
+    "notes": ""
+   }
+  ]
  }
 ]
