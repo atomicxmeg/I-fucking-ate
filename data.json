@@ -619,5 +619,23 @@
   "notes": "matcha instead of red bean inside \nhave had better but still dope",
   "place": "asakusa",
   "more": []
+ },
+ {
+  "id": "mxuf0qa0",
+  "cat": "food",
+  "photo": "images/mxuf0qa0-dish-mxuf0qa0.png",
+  "pieces": [],
+  "notes": "thought I didn’t like takoyaki until I met this one sandwiched into a shrimp cracker",
+  "place": "taco-taco asakusa koromo brothers",
+  "more": [
+   {
+    "photo": "images/mxuf0qa0-dish2-mxuf0qa0.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxuf0qa0-dish3-mxuf0qa0.png",
+    "notes": ""
+   }
+  ]
  }
 ]
