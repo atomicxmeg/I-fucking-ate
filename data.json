@@ -880,5 +880,23 @@
     "notes": ""
    }
   ]
+ },
+ {
+  "id": "mxxf3j0r",
+  "cat": "food",
+  "photo": "images/mxxf3j0r-dish-mxxf3j0r.png",
+  "pieces": [],
+  "notes": "bye Japan I’ll love you forever",
+  "place": "godaime udon haneda",
+  "more": [
+   {
+    "photo": "images/mxxf3j0r-dish2-mxxf3j0r.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxxf3j0r-dish3-mxxf3j0r.png",
+    "notes": ""
+   }
+  ]
  }
 ]
