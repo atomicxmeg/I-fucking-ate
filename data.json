@@ -743,7 +743,7 @@
   "cat": "food",
   "photo": "images/mxufuqe8-dish2-mxufuqe8.png",
   "pieces": [],
-  "notes": "successful snacking day",
+  "notes": "successful snacking day\n\ngrilled scallops 10/10 I could cry",
   "place": "toyosu senkyaku banrai",
   "more": [
    {
@@ -757,6 +757,10 @@
    {
     "photo": "images/mxufuqe8-dish2-mxufzb5h.png",
     "notes": "pufferfish, quite bouncy"
+   },
+   {
+    "photo": "images/mxufuqe8-dish2-mxxfpenh.png",
+    "notes": ""
    }
   ]
  },
