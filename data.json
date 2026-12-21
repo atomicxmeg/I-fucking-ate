@@ -816,18 +816,34 @@
  {
   "id": "mxugwkmo",
   "cat": "food",
-  "photo": "images/mxugwkmo-dish-mxugwkmo.png",
+  "photo": "images/mxugwkmo-dish3-mxugwkmo.png",
   "pieces": [],
-  "notes": "frozen grape something, super good",
+  "notes": "ohayo crème brûlée, mad I didn’t discover this on the last trip",
   "place": "akasaka",
   "more": [
    {
-    "photo": "images/mxugwkmo-dish2-mxugwkmo.png",
-    "notes": "was not prepared for it to be covered in chocolate as a whole"
+    "photo": "images/mxugwkmo-dish2-mxxfctex.png",
+    "notes": ""
    },
    {
-    "photo": "images/mxugwkmo-dish3-mxugwkmo.png",
-    "notes": "ohayo crème brûlée, mad I didn’t discover this on the last trip"
+    "photo": "images/mxugwkmo-dish3-mxxfctex.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxugwkmo-dish4-mxxfctex.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxugwkmo-dish5-mxxfctex.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxugwkmo-dish6-mxxfctex.png",
+    "notes": ""
+   },
+   {
+    "photo": "images/mxugwkmo-dish7-mxxfctex.png",
+    "notes": ""
    }
   ]
  },
